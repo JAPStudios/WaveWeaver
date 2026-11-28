@@ -96,3 +96,20 @@ The following titles and descriptions are the supplied initial catalogue directi
 - Define a clear permissions and takedown process for third-party intellectual property.
 - Keep author audience support, print-order revenue, fulfilment charges, and exclusive-contract payments as separate financial flows.
 - Do not describe planned integrations as operational until their interfaces and end-to-end flows have been implemented and tested.
+
+### U.S. copyright and platform liability controls
+
+The U.S. Copyright Office states that copyright in original human-authored expression generally exists automatically once the work is fixed in a tangible medium. Registration is a separate step: for U.S. works, registration or refusal is generally required before bringing an infringement action in federal court. WaveWeaver may offer authors optional assistance through an authorised attorney or agent, but it must not promise that every submission can be registered, that registration guarantees ownership of all included material, or that legal responsibility transfers entirely to attorneys.
+
+Official references:
+- Copyright basics: https://www.copyright.gov/what-is-copyright/
+- Derivative works and compilations: https://www.copyright.gov/eco/help-limitation.html
+- Fair-use FAQ: https://copyright.gov/help/faq/faq-fairuse.html
+- Section 512 online service provider guidance: https://www.copyright.gov/512/
+- DMCA designated-agent directory: https://www.copyright.gov/dmca-directory/
+
+The catalogue includes works described as drawing on or retelling third-party franchises. The platform must distinguish original works, authorised adaptations, public-domain adaptations, and fan works. The right to prepare derivative works belongs to the relevant copyright owner; changing a work or labelling it transformative does not itself establish permission. Fair use is fact-specific and has no automatic safe percentage or word-count threshold. Rights declarations should therefore record the source material, author-created contribution, permission or licence where applicable, and the basis on which the work is being submitted. Unresolved rights status should prevent publication or physical distribution until reviewed under the platform's policy.
+
+For a service that hosts user-submitted material, counsel should assess the conditions for any applicable DMCA safe harbour. The Copyright Office describes requirements that include adopting and reasonably implementing a repeat-infringer policy, registering a designated agent and publishing the agent's contact details, and responding expeditiously to compliant notices. These are operational platform responsibilities; retaining attorneys does not replace the service's own notice intake, review, recordkeeping, and response process.
+
+Before launch, WaveWeaver needs counsel-reviewed author terms, a rights and permissions workflow, a public copyright-notice process, a repeat-infringer policy, a registered DMCA agent if relying on the relevant safe harbour, and a documented counter-notice and appeal process. This is a product and operating requirement, not a claim that legal clearance has already been completed.

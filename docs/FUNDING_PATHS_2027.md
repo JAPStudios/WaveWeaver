@@ -137,3 +137,49 @@ Publisher eligibility: https://www.clmp.org/join-clmp/
 6. Keep the exclusive-author contract budget and print-fulfilment budget separate from these capacity-building/software requests.
 
 No reviewed programme guarantees an award, and no identified programme covers the entire combination of platform development, ongoing operations, print fulfilment, and multi-thousand-dollar exclusive-author contracts.
+
+## Funding route update — 28 November 2026
+
+This update distinguishes grants for the publishing platform from awards for an individual creator or a separate community project.
+
+### Mozilla Foundation 2027 Fellowship — substantial award, conditional fit
+
+Official call: https://www.mozillafoundation.org/en/what-we-do/grantmaking/fellowship/2027-call-for-applications/
+
+Official FAQ: https://www.mozillafoundation.org/en/what-we-do/grantmaking/fellowship/2027-call-for-applications/faqs/
+
+The 2027 Independent Fellowship provides a total package of $125,000 over 12 months: a $100,000 stipend paid to the individual and a $25,000 project budget. The Letter of Intent deadline is 17 December 2026 at 11:59 p.m. Pacific; the full application deadline, if invited, is 12 March 2027. The strongest thematic match is “Business models for a post-agentic web,” particularly open payment and licensing rails that let creators and publishers receive compensation without relying on advertising or reader paywalls.
+
+Important conditions:
+- The Fellowship funds individuals, not WaveWeaver Publishing as an organisation. The recipient must be legally able to receive funds from a U.S.-based 501(c)(3) and must have a bank account in their own name that can accept U.S. funds.
+- The Independent track is aimed at senior, recognised innovators with a proven record of independent leadership. Mozilla's Embedded track has a different host-organisation structure and a $100,000 package.
+- Although the opportunity is described as remote, attendance at the July 2027 Fellowship kick-off and October 2027 MozFest is mandatory. Travel and accommodation are covered by Mozilla. This makes the programme unsuitable for an applicant unable to attend those required in-person events.
+- Fellowship outputs must be independently usable and openly available. The RFP says Fellows retain copyright and other proprietary interests in materials they create, while agreeing to release code and non-confidential content under open licences selected in consultation with Mozilla.
+- The application must describe a primarily technical project with a clear public benefit and a deliverable that can be built within 12 months. Mozilla permits an idea or wireframe if the proposal gives a credible path to a public prototype, but the Independent track is intended for experienced builders.
+
+This is a potential individual fellowship, not unrestricted operating cash for WaveWeaver Publishing. Do not budget its stipend as publisher revenue or assume the project budget can pay print orders or multi-year exclusive-author contracts.
+
+### Causability 2027 Creator Grant — separate community-literature project only
+
+Official application: https://causability.org/grant-form/
+
+Official FAQ: https://causability.org/faq/
+
+The 2027 cycle expects to award three Creator Grants of up to $5,000 each. Applications close 30 November 2026 at 6:00 p.m. Central time (7:00 p.m. Eastern time). Applicants must be purpose-led creators with a demonstrated history of serving a community and must collaborate with a local U.S. registered 501(c)(3) nonprofit. The grant supports a defined creative project or programme, such as a literary workshop, storytelling activity, educational programme, or community event. It is not general platform-development funding, unrestricted publisher operating support, or a substitute for a publishing-business grant. Required Zoom meetings, milestone reporting, surveys, documentation, and approved-budget controls apply.
+
+Consider this route only if a genuine eligible nonprofit partner and a specific community-serving literary project already exist. Do not represent a prospective partner or unconfirmed project as established.
+
+### Interledger Foundation — Grant for the Web remains the strongest future programme fit
+
+Official programme: https://www.interledger.org/grant/innovation/grant-web/
+
+Grant for the Web supports digital publishers, content creators, platform developers, and researchers developing Web Monetization, creator/publisher tools, and alternatives to advertising and subscriptions. The programme is currently closed and is expected to reopen in 2027. No next-call deadline, award amount, or expense rules have been published. Prepare a concept focused on open creator-controlled compensation and licensing infrastructure; confirm the next call's eligibility and permitted costs before budgeting.
+
+Do not confuse Grant for the Web with the separate 2027 Digital Financial Services Grant:
+https://www.interledger.org/blog/2027-digital-financial-services-grant-now-open/
+
+That separate opportunity expects up to three awards of $350,000 for 18-month implementation projects involving Interledger technology and real-world digital financial services. Its first-stage deadline is 11 December 2026. It targets financial-service providers with technical, regulatory, operational, and organisational readiness. A literary publishing platform is not shown to meet that profile, so this is not a WaveWeaver funding route on the evidence currently available.
+
+### Funding conclusion
+
+The most relevant direct programme for a publisher/platform remains Grant for the Web when its 2027 call reopens. Causability is a possible small, separate creator award only with an existing qualifying nonprofit collaboration. Mozilla is financially substantial but has mandatory in-person events and individual-recipient conditions. Literary Arts Fund, Poetry Foundation, CLMP NYSCA, and similar organisational grants remain conditional on the actual legal applicant meeting their nonprofit, publication-history, mission, and budget requirements. No reviewed programme currently guarantees funding for the full combination of platform development, operations, author support, print fulfilment, and exclusive-author contracts.
