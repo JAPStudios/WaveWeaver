@@ -72,7 +72,7 @@ Staff salaries, wages, and benefits may be included. Overhead and indirect expen
 
 Important condition: software created with Catalyst Fund money must be made available royalty-free under an open-source licence in a public repository. The organisation must also provide open project reporting and participate in Lyrasis dissemination activities.
 
-WaveWeaver should ask Lyrasis in writing whether its publishing service and applicant organisation fit the membership and complementary-research-community scope before treating this as an available funding route. The open-source condition must be acceptable before applying.
+WaveWeaver should ask Lyrasis in writing whether its publishing service and applicant organisation fit the membership and complementary-research-community scope before treating this as an available funding route. A current member institution may be able to lead a collaboration, but do not assume it can pay WaveWeaver as an outside developer from the award; obtain written approval from Lyrasis and the lead applicant first. The open-source condition must be acceptable before applying.
 
 ## 4. Amazon Literary Partnership / Literary Magazine Fund — later conditional route
 
