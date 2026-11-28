@@ -175,10 +175,7 @@ Official programme: https://www.interledger.org/grant/innovation/grant-web/
 
 Grant for the Web supports digital publishers, content creators, platform developers, and researchers developing Web Monetization, creator/publisher tools, and alternatives to advertising and subscriptions. The programme is currently closed and is expected to reopen in 2027. No next-call deadline, award amount, or expense rules have been published. Prepare a concept focused on open creator-controlled compensation and licensing infrastructure; confirm the next call's eligibility and permitted costs before budgeting.
 
-Do not confuse Grant for the Web with the separate 2027 Digital Financial Services Grant:
-https://www.interledger.org/blog/2027-digital-financial-services-grant-now-open/
 
-That separate opportunity expects up to three awards of $350,000 for 18-month implementation projects involving Interledger technology and real-world digital financial services. Its first-stage deadline is 11 December 2026. It targets financial-service providers with technical, regulatory, operational, and organisational readiness. A literary publishing platform is not shown to meet that profile, so this is not a WaveWeaver funding route on the evidence currently available.
 
 ### Funding conclusion
 

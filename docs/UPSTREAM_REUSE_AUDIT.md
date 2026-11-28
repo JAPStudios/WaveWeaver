@@ -35,10 +35,10 @@ Repository: https://github.com/LibreOffice/online
 Repository: https://github.com/otwcode/otwarchive
 
 - Purpose: archive platform for fan works, with work/chapter metadata and community features.
-- Licence: GNU General Public License, version 2.
+- Licence: the upstream README declares GPL-2.0-or-later, while the repository's `LICENSE` file contains the GNU GPL version 2 text. These sources do not align cleanly; confirm the intended licence with OTW before reusing code.
 - Relevance: strong domain reference for fan works, ratings, tags, chapters, comments, and archive discovery.
 - Integration constraint: this is a Ruby on Rails application with its own database, search, cache, and deployment dependencies. It is not a Wix Velo module.
-- Decision: use as an architectural reference; any source-code reuse or derivative distribution requires GPLv2 compliance review.
+- Decision: use as an architectural reference only; do not copy code until the licence discrepancy and resulting compliance obligations are clarified.
 
 ## Other potentially relevant repositories
 
@@ -70,7 +70,7 @@ The merged code is an initial backend foundation, not a completed publishing wor
 
 - The connected GitHub identity has `pull: true` and `push: false` for the inspected LibreOffice, OTW Code, and Wikimedia repositories. It has push permission for `JAPStudios/WaveWeaver`. Therefore upstream commits cannot be pushed to those organisations from this connection.
 - `LibreOffice/online` identifies itself as a read-only GitHub mirror and directs contributors to LibreOffice Gerrit for development. A GitHub pull request against that mirror is not the contribution route.
-- `otwcode/otwarchive` includes the GNU General Public License, version 2 (June 1991), in its `LICENSE` file; GitHub also identifies the repository as GPL-2.0. Do not describe this repository as GPL-2.0-or-later. Any source reuse must comply with GPL version 2 and its distribution obligations.
+- `otwcode/otwarchive` has a licence discrepancy: its README declares GPL-2.0-or-later, while its `LICENSE` file contains the GNU GPL version 2 text. Do not claim that GPL-2.0-or-later is incorrect; obtain clarification from OTW before source reuse.
 - `wikimedia/VisualEditor` describes itself as a standalone browser-based rich HTML editor and provides an MIT licence. The licence permits reuse subject to retaining the required copyright and permission notices; the package/build and Wix integration constraints above still apply.
 - These checks do not establish that every repository in the three organisations has been reviewed. Each additional candidate requires its own code, licence, dependency, maintenance, and security assessment before any source is incorporated.
 
