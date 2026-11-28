@@ -88,6 +88,30 @@ The US Literary Magazine Fund typically awards $5,000–$15,000 and expects its 
 
 This is not an immediate application route and requires nonprofit status plus a record and mission that meet the programme's criteria. The US application portal currently shows no open call: https://apply.amazonliterarypartnership.com/submit
 
+## 5. Literary Arts Fund — 2027 general operating grant cycle, highly conditional
+
+Official programme information: https://literaryartsfund.org/grants/
+
+The Fund says its next general operating grant application cycle is expected to open in January 2027; the exact dates and 2027 application rules have not yet been published. This is a potential future source of substantial operating support for eligible independent US literary arts nonprofits, rather than a current application.
+
+The published eligibility criteria for the 2026 cycle required:
+- An independent US nonprofit literary arts organisation, press, or publication (or a fiscally sponsored applicant; fiscal sponsorship is not assumed or proposed here).
+- A primary mission directly serving adult creative writers of fiction, poetry, creative nonfiction, and hybrid works.
+- At least three years since nonprofit incorporation.
+- An executive director who has served at least twelve consecutive months.
+- An annual operating budget of at least $50,000, excluding in-kind contributions.
+
+The Fund excludes organisations primarily serving young writers, K–12 arts education, literacy instruction, libraries, and certain other categories. These are the published 2026 criteria; confirm the 2027 guidelines when released.
+
+This is not presently a bankable WaveWeaver funding route. The legal entity operating WaveWeaver Publishing has not been confirmed as an independent nonprofit, and the published financial and leadership thresholds have not been demonstrated. Reassess only if the actual applicant meets the 2027 criteria. The Fund's 2027 general operating cycle is distinct from its 2026 innovation-project cycle, which closed on 17 August 2026.
+
+## CLMP eligibility source clarification
+
+CLMP's current publisher membership guidelines state that publishers must not charge authors to publish, must be primarily literary, and must have more than 50% of published content written by authors who are not on staff. These publisher-level criteria explain the self-publishing concern above; CLMP's 2027 consulting-program page separately lists self-publishers and hybrid publishers as ineligible. Ask CLMP to confirm how it applies the staff-authorship test to WaveWeaver's actual publishing model and catalogue.
+
+Publisher eligibility: https://www.clmp.org/join-clmp/
+2027 consulting criteria: https://www.clmp.org/funding-for-publishers/professional-development-consulting-program/
+
 ## Recommended sequence
 
 1. Confirm the legal applicant that owns or operates the WaveWeaver Publishing business name and its tax/nonprofit status.
