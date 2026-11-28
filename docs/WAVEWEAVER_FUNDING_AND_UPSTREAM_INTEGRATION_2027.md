@@ -92,7 +92,7 @@ This is not a direct WaveWeaver funding route unless the actual applicant is its
 
 Programme: https://www.clmp.org/funding-for-publishers/professional-development-consulting-program/
 
-The 2027 deadline is 11 January 2027. This programme provides 10–20 hours with a professional consultant for capacity-building work such as website development, distribution, marketing, fundraising, and operations. It is open to U.S. nonprofit and for-profit publishers, but the award is paid to the consultant rather than as cash to the publisher.
+The official page currently describes the 2026 cycle and says information about the 2027 cycle will be available in late fall 2026; no 2027 deadline is published yet. The 2026 application period has closed. The programme provides 10–20 hours with a professional consultant for capacity-building work such as website development, distribution, marketing, fundraising, and operations. It is open to U.S. nonprofit and for-profit publishers, but the award is paid to the consultant rather than as cash to the publisher.
 
 The publisher must meet the programme's literary-publisher criteria, including a recent published title or issue and the required proportion of literary work. The self-publishing and hybrid-publisher exclusions create a material eligibility question for WaveWeaver because the supplied catalogue includes works by the publisher's founder as well as works by other authors. Confirm eligibility with CLMP before applying. This is a service award, not money for hosting, print fulfilment, or author advances.
 
