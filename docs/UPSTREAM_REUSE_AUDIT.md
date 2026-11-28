@@ -35,10 +35,10 @@ Repository: https://github.com/LibreOffice/online
 Repository: https://github.com/otwcode/otwarchive
 
 - Purpose: archive platform for fan works, with work/chapter metadata and community features.
-- Licence: GNU General Public License, version 2.
+- Licence: the upstream README declares GPL-2.0-or-later, while the repository's `LICENSE` file contains the GNU GPL version 2 text. These sources do not align cleanly; confirm the intended licence with OTW before reusing code.
 - Relevance: strong domain reference for fan works, ratings, tags, chapters, comments, and archive discovery.
 - Integration constraint: this is a Ruby on Rails application with its own database, search, cache, and deployment dependencies. It is not a Wix Velo module.
-- Decision: use as an architectural reference; any source-code reuse or derivative distribution requires GPLv2 compliance review.
+- Decision: use as an architectural reference only; do not copy code until the licence discrepancy and resulting compliance obligations are clarified.
 
 ## Other potentially relevant repositories
 
