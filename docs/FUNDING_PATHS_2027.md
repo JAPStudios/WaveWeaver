@@ -1,0 +1,94 @@
+# WaveWeaver funding routes — 2027
+
+Research date: 28 November 2026.
+
+## Funding scope
+
+WaveWeaver is intended to operate as a free literary publishing service. Funding needs should be budgeted separately:
+
+1. Platform development: author writing/editor experience, publication workflows, search/discovery, accessibility, content safety, and rights administration.
+2. Operating costs: hosting, security, support, moderation, legal work, and administration.
+3. Print fulfilment: printing, packaging, provider handling, shipping/pickup, payment processing, and delivery.
+4. Author acquisition: fixed payments under exclusive-content agreements.
+5. Audience support: the amount designated for authors must remain separate from platform operating revenue and print-order proceeds.
+
+A grant for software development or organisational capacity should not be assumed to cover author exclusivity advances or routine per-order printing costs.
+
+## 1. CLMP Professional Development Consulting Program — most immediate publisher route
+
+Official page: https://www.clmp.org/funding-for-publishers/professional-development-consulting-program/
+
+2027 deadline: 11 January 2027, 11:59 p.m. ET.
+
+The program provides 10–20 hours with a professional consultant for capacity-building work such as website development, distribution, marketing, fundraising, and operations. It is open to nonprofit and for-profit US publishers. Awards are paid directly to the consultant rather than as unrestricted cash to the publisher.
+
+Important eligibility conditions:
+- A literary magazine, press, or online publisher based in the United States.
+- At least one title or issue published within the previous 18 months.
+- More than 50% of published work must be fiction, poetry, creative nonfiction, drama, and/or literary reviews.
+- Not primarily children's literature.
+- Not a hybrid publisher or self-publisher.
+- A consultant must be confirmed before applying.
+- A 2027 NYSCA-funded New York publisher is ineligible.
+
+CLMP says consultants commonly charge $80–$250 per hour. That implies a planning range of $800–$5,000 for 10–20 hours, but CLMP does not publish a fixed award amount. WaveWeaver Publishing must confirm with CLMP that its author-publishing model is not treated as self-publishing or hybrid publishing and that the catalogue and publication history meet the literary-publisher criteria.
+
+FAQ: https://www.clmp.org/professional-development-consulting-program-faqs/
+
+## 2. CLMP NYSCA NYTAP Regrant Program — conditional New York route
+
+Official page: https://www.clmp.org/funding-for-publishers/nysca-nytap-regrant-program/
+
+2027 deadline: 11 January 2027, 11:59 p.m. ET.
+
+Grant amounts: $2,500, $5,000, or $7,500. Projects must build organisational capacity rather than pay routine publishing costs. Eligible examples include software upgrades, redesigns, accessibility work, marketing, and fundraising/development work. Consultant fees may be included.
+
+Important eligibility conditions:
+- New York State-based literary magazine or press.
+- Registered nonprofit organisation; the alternative is a fiscal sponsor, which is not the intended route for this project.
+- At least one title or issue published in the previous 18 months.
+- More than 50% literary work in the specified genres.
+- Not primarily children's literature.
+- Not a hybrid publisher or self-publisher.
+- The requested amount cannot exceed 50% of the applicant's most recently completed fiscal-year operating budget.
+- A publisher that received 2027 NYSCA funding is ineligible.
+
+This is a conditional route only if the legal applicant behind the WaveWeaver Publishing business name is itself an eligible New York nonprofit and meets the publication-history and budget rules. The two CLMP programs are mutually exclusive for an organisation.
+
+## 3. Lyrasis Catalyst Fund — strongest software-development grant lead, conditional
+
+Official page: https://lyrasis.org/catalyst-fund/
+FAQ: https://lyrasis.org/catalyst-fund-faq/
+Contact: CatalystFund@lyrasis.org
+
+2027 application window: 11 January through 7 March 2027.
+- Small grants: up to $14,999.
+- Large grants: $15,000–$50,000.
+- Total 2027 fund: $250,000.
+
+Only current Lyrasis members may submit proposals and receive awards. The fund supports innovation for libraries, archives, museums, and complementary research communities. A member institution may lead a collaborative proposal.
+
+Staff salaries, wages, and benefits may be included. Overhead and indirect expenses are excluded. Projects should be no longer than 12 months and must begin by 31 August 2027.
+
+Important condition: software created with Catalyst Fund money must be made available royalty-free under an open-source licence in a public repository. The organisation must also provide open project reporting and participate in Lyrasis dissemination activities.
+
+WaveWeaver should ask Lyrasis in writing whether its publishing service and applicant organisation fit the membership and complementary-research-community scope before treating this as an available funding route. The open-source condition must be acceptable before applying.
+
+## 4. Amazon Literary Partnership / Literary Magazine Fund — later conditional route
+
+CLMP information: https://www.clmp.org/funding-for-publishers/lit-mag-fund/
+
+The US Literary Magazine Fund typically awards $5,000–$15,000 and expects its next application cycle in spring 2027. Applicants must be registered US nonprofits with a core mission to develop emerging writers, support diversity, celebrate storytelling, or build author careers. Literary magazines apply through CLMP; other nonprofit literary organisations are considered through the Amazon Literary Partnership.
+
+This is not an immediate application route and requires nonprofit status plus a record and mission that meet the programme's criteria. The US application portal currently shows no open call: https://apply.amazonliterarypartnership.com/submit
+
+## Recommended sequence
+
+1. Confirm the legal applicant that owns or operates the WaveWeaver Publishing business name and its tax/nonprofit status.
+2. Confirm whether WaveWeaver Publishing has published a title or issue within the 18-month window. Existing works on Wattpad or WEBTOON do not automatically establish that WaveWeaver Publishing itself has published them.
+3. Send CLMP a written eligibility question about the online-publisher model, author-owned works, fanfiction, and the self-publisher/hybrid-publisher exclusion before committing to either CLMP application.
+4. If the applicant is an eligible New York nonprofit, compare the NYTAP regrant against the consulting program. The organisation may apply to only one.
+5. Contact Lyrasis before 11 January 2027 to establish membership and project eligibility, plus acceptance of the open-source condition.
+6. Keep the exclusive-author contract budget and print-fulfilment budget separate from these capacity-building/software requests.
+
+No reviewed programme guarantees an award, and no identified programme covers the entire combination of platform development, ongoing operations, print fulfilment, and multi-thousand-dollar exclusive-author contracts.
