@@ -35,6 +35,12 @@ CLMP says consultants commonly charge $80–$250 per hour. That implies a planni
 
 FAQ: https://www.clmp.org/professional-development-consulting-program-faqs/
 
+### CLMP self-publishing test — material eligibility risk
+
+CLMP's publisher eligibility guidance says more than 50% of published content must be work by authors who are not on the publisher's staff. It excludes self-publishers where more than 50% of the content is by authors on staff, as well as hybrid publishers that charge authors publication costs. WaveWeaver's stated no-author-fee model is consistent with avoiding the hybrid-publisher criterion, but the supplied catalogue includes works by the publisher's founder as well as other authors. The actual share of published content by staff authors is not established. Ask CLMP in writing how it measures the 50% threshold for an online platform publishing books, serials, and collections, and whether the founder is considered staff for this test. Do not treat the consulting programme as eligible until CLMP confirms this point.
+
+CLMP publisher eligibility guidance: https://www.clmp.org/join-clmp/
+
 ## 2. CLMP NYSCA NYTAP Regrant Program — conditional New York route
 
 Official page: https://www.clmp.org/funding-for-publishers/nysca-nytap-regrant-program/
