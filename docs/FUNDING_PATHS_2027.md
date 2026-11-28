@@ -45,7 +45,7 @@ CLMP publisher eligibility guidance: https://www.clmp.org/join-clmp/
 
 Official page: https://www.clmp.org/funding-for-publishers/nysca-nytap-regrant-program/
 
-2027 deadline: 11 January 2027, 11:59 p.m. ET.
+2027 cycle: the official page currently says information about the 2027 cycle will be available in late fall 2026; it does not yet publish a 2027 deadline. The 2026 application period and project period have closed. Do not treat the 2026 grant amounts, deadlines, or project-completion requirements as confirmed 2027 terms.
 
 Grant amounts: $2,500, $5,000, or $7,500. Projects must build organisational capacity rather than pay routine publishing costs. Eligible examples include software upgrades, redesigns, accessibility work, marketing, and fundraising/development work. Consultant fees may be included.
 
