@@ -175,3 +175,48 @@ Grant for the Web supports digital publishers, content creators, platform develo
 ### Funding conclusion
 
 The most relevant direct programme for a publisher/platform remains Grant for the Web when its 2027 call reopens. Causability is a possible small, separate creator award only with an existing qualifying nonprofit collaboration. Mozilla is financially substantial but has individual-recipient and open-output conditions; its FAQ and RFP conflict on whether in-person attendance is mandatory, so a remote-only applicant needs written clarification before relying on it. Literary Arts Fund, Poetry Foundation, CLMP NYSCA, and similar organisational grants remain conditional on the actual legal applicant meeting their nonprofit, publication-history, mission, and budget requirements. No reviewed programme currently guarantees funding for the full combination of platform development, operations, author support, print fulfilment, and exclusive-author contracts.
+
+
+## Official programme updates — 28 November 2026
+
+This addendum supersedes any earlier statement in this document that the 2027 CLMP NYSCA NYTAP cycle's deadline or eligibility rules were not yet published.
+
+### Interledger Digital Financial Services Grant 2027 — open, but not a present WaveWeaver fit
+
+Official call: https://www.interledger.org/blog/2027-digital-financial-services-grant-now-open/
+
+The 2027 Digital Financial Services Grant offers up to three awards of USD $350,000 each over 18 months. Phase 1 opened 2 November 2026 and closes 11 December 2026 at 11:59 p.m. Eastern. The programme is for financial-service providers ready to deploy interoperable payment infrastructure using the Interledger technology stack (Rhyza and Open Payments), including network connections and real-world pilots. Applicants must demonstrate technical, regulatory, operational, and organisational readiness; priority includes network-building value in Colombia and the wider Americas.
+
+This is distinct from Grant for the Web. The Digital Financial Services Grant is not a general grant for a publisher adding a checkout or creator-support feature. The available WaveWeaver project information establishes a free literary publishing platform and author-directed support model, but does not establish that its legal applicant is a regulated or regulation-ready financial-services provider with the required deployment capacity. Do not treat the $350,000 award as an available WaveWeaver funding route unless Interledger confirms in writing that the actual applicant and proposed payment-network deployment qualify. The better thematic publisher/platform route remains Grant for the Web when its 2027 call reopens.
+
+### CLMP NYSCA NYTAP Regrant Program 2027 — published criteria and deadline
+
+Official guidelines: https://www.clmp.org/funding-for-publishers/nysca-nytap-regrant-program/
+
+The 2027 application portal opened 9 November 2026 and closes 11 January 2027 at 11:59 p.m. Eastern. Grant amounts are $2,500, $5,000, or $7,500, for organisational-capacity projects rather than routine publishing costs. Examples include software upgrades, redesigns, accessibility initiatives, marketing, and fundraising/development work.
+
+The published 2027 eligibility requirements include:
+- New York State-based literary magazine or press.
+- The applicant must be a nonprofit organisation or have a New York-based fiscal sponsor.
+- At least one title or issue published within the previous 18 months.
+- More than 50% of published work must be fiction, poetry, creative nonfiction, drama, and/or literary reviews.
+- Not primarily children's literature.
+- Not a hybrid publisher or self-publisher.
+- Requested amount cannot exceed 50% of the applicant's most recently completed fiscal-year operating budget.
+- No 2027 NYSCA funding; projects must be completed by 30 November 2027 and final reports submitted by 15 December 2027.
+
+Because fiscal sponsorship is not an intended route for WaveWeaver, this programme is viable only if the actual legal applicant behind WaveWeaver Publishing is already an eligible New York nonprofit and also satisfies the publication-history, literary-content, publisher-type, and operating-budget tests. A DBA or a statement that the service is not-for-profit does not establish nonprofit status. The programme is mutually exclusive with CLMP's 2027 Professional Development Consulting Program for the same organisation.
+
+### CLMP Professional Development Consulting Program 2027 — criteria confirmed
+
+Official guidelines: https://www.clmp.org/funding-for-publishers/professional-development-consulting-program/
+
+The 2027 call is open until 11 January 2027 at 11:59 p.m. Eastern. It provides 10–20 hours of consulting; the award is paid directly to the consultant rather than as unrestricted cash to the publisher. The applicant must have published a title or issue within the previous 18 months, be primarily literary (more than 50% of published work in the specified literary genres), not primarily publish children's literature, not be a hybrid publisher or self-publisher, and have a consultant confirmed before applying. New York publishers that received NYSCA funding for 2027 are ineligible. WaveWeaver's eligibility remains unconfirmed because the actual publishing history and staff/independent-author composition must be established and CLMP should confirm how it classifies this platform model in writing.
+
+### Practical application order
+
+1. Identify the legal entity operating the WaveWeaver Publishing business name and verify its actual tax/nonprofit status.
+2. For CLMP, establish whether WaveWeaver Publishing itself has published a qualifying title/issue in the last 18 months and calculate the share of published work by staff versus independent authors; obtain written eligibility confirmation before applying.
+3. For NYTAP, proceed only if the applicant is already a New York nonprofit, not through a fiscal sponsor, and meets the publication and budget tests.
+4. Contact Lyrasis now about membership and whether a specific WaveWeaver project directly benefits libraries, archives, museums, or complementary research communities; decide whether the required open-source release of grant-funded software is acceptable.
+5. Do not spend application effort on Interledger's Digital Financial Services Grant unless the applicant can substantiate the financial-services-provider and deployment-readiness requirements. Prepare instead for the separate Grant for the Web reopening expected in 2027.
