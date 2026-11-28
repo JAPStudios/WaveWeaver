@@ -86,7 +86,7 @@ The following titles and descriptions are the supplied initial catalogue directi
 | The Rose With A Thorn | A self-insert ship-fic about Minnie Violet Potter and Nightmare!Sans, authored by Minnie Violet Potter. |
 | Fifty Shades of Twilight | A Twilight and Fifty Shades of Grey crossover concept intended to incorporate historical accuracy, vampire lore, and a considered portrayal of BDSM. |
 | Buzy Queen from Space | Starbee, a 0.6-metre-tall bee queen from the stars, represented through Rowan Anna Korbul, leaves a designed royal life and attempts to build a life on Earth. |
-| The Creespyracies Journal | A journal of monsters and secrets, including notes from Ursa and Minvida Birch; further story context is available through the associated ask blog. |
+| Creespyracies Journal | A journal of monsters and secrets, including notes from Ursa and Minvida Birch; further story context is available through the associated ask blog. |
 
 ## Platform safeguards and unresolved design decisions
 
