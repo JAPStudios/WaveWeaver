@@ -70,7 +70,7 @@ The merged code is an initial backend foundation, not a completed publishing wor
 
 - The connected GitHub identity has `pull: true` and `push: false` for the inspected LibreOffice, OTW Code, and Wikimedia repositories. It has push permission for `JAPStudios/WaveWeaver`. Therefore upstream commits cannot be pushed to those organisations from this connection.
 - `LibreOffice/online` identifies itself as a read-only GitHub mirror and directs contributors to LibreOffice Gerrit for development. A GitHub pull request against that mirror is not the contribution route.
-- `otwcode/otwarchive` includes the GNU General Public License, version 2 (June 1991), in its `LICENSE` file; GitHub also identifies the repository as GPL-2.0. Do not describe this repository as GPL-2.0-or-later. Any source reuse must comply with GPL version 2 and its distribution obligations.
+- `otwcode/otwarchive` has a licence discrepancy: its README declares GPL-2.0-or-later, while its `LICENSE` file contains the GNU GPL version 2 text. Do not claim that GPL-2.0-or-later is incorrect; obtain clarification from OTW before source reuse.
 - `wikimedia/VisualEditor` describes itself as a standalone browser-based rich HTML editor and provides an MIT licence. The licence permits reuse subject to retaining the required copyright and permission notices; the package/build and Wix integration constraints above still apply.
 - These checks do not establish that every repository in the three organisations has been reviewed. Each additional candidate requires its own code, licence, dependency, maintenance, and security assessment before any source is incorporated.
 
