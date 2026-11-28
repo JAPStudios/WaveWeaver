@@ -14,32 +14,27 @@ WaveWeaver is intended to operate as a free literary publishing service. Funding
 
 A grant for software development or organisational capacity should not be assumed to cover author exclusivity advances or routine per-order printing costs.
 
-## 1. CLMP Professional Development Consulting Program — most immediate publisher route
+## 1. CLMP Professional Development Consulting Program — current 2027 application
 
 Official page: https://www.clmp.org/funding-for-publishers/professional-development-consulting-program/
 
-2027 cycle: the official page currently says information about the 2027 cycle will be available in late fall 2026; it does not yet publish a 2027 deadline. The 2026 application period has closed. Do not use the 2026 deadline as a 2027 deadline.
+The 2027 application portal is open. The deadline is **11 January 2027 at 11:59 p.m. Eastern**. CLMP supports 10–20 hours of professional consulting for organisational-capacity projects such as website development, distribution, marketing, fundraising, strategic planning and operations. The award is paid directly to the consultant, not as unrestricted cash to WaveWeaver Publishing. The consultancy must be completed by 30 November 2027 and a final report submitted by 15 December 2027.
 
-The program provides 10–20 hours with a professional consultant for capacity-building work such as website development, distribution, marketing, fundraising, and operations. It is open to nonprofit and for-profit US publishers. Awards are paid directly to the consultant rather than as unrestricted cash to the publisher.
-
-Important eligibility conditions:
-- A literary magazine, press, or online publisher based in the United States.
+Eligibility conditions:
+- A literary magazine, press or online publisher based in the United States.
 - At least one title or issue published within the previous 18 months.
-- More than 50% of published work must be fiction, poetry, creative nonfiction, drama, and/or literary reviews.
+- More than 50% of published work must be fiction, poetry, creative nonfiction, drama and/or literary reviews.
 - Not primarily children's literature.
-- Not a hybrid publisher or self-publisher.
+- Hybrid publishers and self-publishers are excluded.
 - A consultant must be confirmed before applying.
-- The 2026 call excluded 2026 NYSCA grantees; the 2027 restriction is not yet published.
+- New York publishers that received NYSCA funding for 2027 are ineligible.
 
-CLMP says consultants commonly charge $80–$250 per hour. That implies a planning range of $800–$5,000 for 10–20 hours, but CLMP does not publish a fixed award amount. WaveWeaver Publishing must confirm with CLMP that its author-publishing model is not treated as self-publishing or hybrid publishing and that the catalogue and publication history meet the literary-publisher criteria.
+CLMP's publisher criteria also require more than 50% of published content to be by authors who are not on the publisher's staff. The supplied WaveWeaver catalogue includes works by the founder and by other authors, but the published-content share has not been calculated. WaveWeaver must also establish that it has itself published a qualifying title or issue within the 18-month window; prior publication elsewhere does not automatically establish that requirement. Obtain CLMP's written determination on how it classifies a platform that publishes founder-authored works alongside independent authors before relying on eligibility.
+
+This is useful support for defined development and capacity work, but it does **not** provide operating cash, print-fulfilment money, or exclusive-author advances. CLMP does not state a fixed award amount on the current programme page.
 
 FAQ: https://www.clmp.org/professional-development-consulting-program-faqs/
-
-### CLMP self-publishing test — material eligibility risk
-
-CLMP's publisher eligibility guidance says more than 50% of published content must be work by authors who are not on the publisher's staff. It excludes self-publishers where more than 50% of the content is by authors on staff, as well as hybrid publishers that charge authors publication costs. WaveWeaver's stated no-author-fee model is consistent with avoiding the hybrid-publisher criterion, but the supplied catalogue includes works by the publisher's founder as well as other authors. The actual share of published content by staff authors is not established. Ask CLMP in writing how it measures the 50% threshold for an online platform publishing books, serials, and collections, and whether the founder is considered staff for this test. Do not treat the consulting programme as eligible until CLMP confirms this point.
-
-CLMP publisher eligibility guidance: https://www.clmp.org/join-clmp/
+Publisher eligibility: https://www.clmp.org/join-clmp/
 
 ## 2. CLMP NYSCA NYTAP Regrant Program — conditional New York route
 
