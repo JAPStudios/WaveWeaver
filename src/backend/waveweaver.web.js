@@ -218,3 +218,45 @@ export const createMyDraftChapter = webMethod(
     };
   }
 );
+
+export const updateMyDraftChapter = webMethod(
+  Permissions.SiteMember,
+  async (chapterId, input) => {
+    const member = await requireMember();
+    const author = await requireAuthor(member._id);
+
+    if (typeof chapterId !== 'string' || !chapterId.trim()) {
+      throw new Error('A chapter ID is required.');
+    }
+
+    const existing = await getElevated(COLLECTIONS.chapters, chapterId);
+    if (!existing || existing.authorId !== author._id) {
+      throw new Error('The chapter was not found for this author.');
+    }
+    if (existing.publicationStatus !== 'DRAFT') {
+      throw new Error('Only unpublished draft chapters can be edited through this method.');
+    }
+
+    const updated = { ...existing };
+    if (Object.prototype.hasOwnProperty.call(input || {}, 'title')) {
+      updated.title = cleanText(input.title, 'Chapter title', 160);
+    }
+    if (Object.prototype.hasOwnProperty.call(input || {}, 'body')) {
+      if (typeof input.body !== 'string' || !input.body.trim() || input.body.length > 450000) {
+        throw new Error('Chapter body is required and must be no longer than 450000 characters.');
+      }
+      updated.body = input.body;
+    }
+    updated.updatedAt = new Date();
+
+    const saved = await updateElevated(COLLECTIONS.chapters, updated);
+    return {
+      _id: saved._id,
+      workId: saved.workId,
+      chapterNumber: saved.chapterNumber,
+      title: saved.title,
+      publicationStatus: saved.publicationStatus,
+      updatedAt: saved.updatedAt,
+    };
+  }
+);
