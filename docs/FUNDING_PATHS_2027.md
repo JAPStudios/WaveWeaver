@@ -18,7 +18,7 @@ A grant for software development or organisational capacity should not be assume
 
 Official page: https://www.clmp.org/funding-for-publishers/professional-development-consulting-program/
 
-2027 deadline: 11 January 2027, 11:59 p.m. ET.
+2027 cycle: the official page currently says information about the 2027 cycle will be available in late fall 2026; it does not yet publish a 2027 deadline. The 2026 application period has closed. Do not use the 2026 deadline as a 2027 deadline.
 
 The program provides 10–20 hours with a professional consultant for capacity-building work such as website development, distribution, marketing, fundraising, and operations. It is open to nonprofit and for-profit US publishers. Awards are paid directly to the consultant rather than as unrestricted cash to the publisher.
 
@@ -29,7 +29,7 @@ Important eligibility conditions:
 - Not primarily children's literature.
 - Not a hybrid publisher or self-publisher.
 - A consultant must be confirmed before applying.
-- A 2027 NYSCA-funded New York publisher is ineligible.
+- The 2026 call excluded 2026 NYSCA grantees; the 2027 restriction is not yet published.
 
 CLMP says consultants commonly charge $80–$250 per hour. That implies a planning range of $800–$5,000 for 10–20 hours, but CLMP does not publish a fixed award amount. WaveWeaver Publishing must confirm with CLMP that its author-publishing model is not treated as self-publishing or hybrid publishing and that the catalogue and publication history meet the literary-publisher criteria.
 
@@ -57,7 +57,7 @@ Important eligibility conditions:
 - Not primarily children's literature.
 - Not a hybrid publisher or self-publisher.
 - The requested amount cannot exceed 50% of the applicant's most recently completed fiscal-year operating budget.
-- A publisher that received 2027 NYSCA funding is ineligible.
+- The 2026 call excluded 2026 NYSCA grantees; confirm the 2027 rule when published.
 
 This is a conditional route only if the legal applicant behind the WaveWeaver Publishing business name is itself an eligible New York nonprofit and meets the publication-history and budget rules. The two CLMP programs are mutually exclusive for an organisation.
 
