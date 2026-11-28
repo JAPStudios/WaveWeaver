@@ -101,6 +101,14 @@ Eligibility requires a U.S.-based literary magazine, press or online publisher; 
 WaveWeaver has not yet established that it has published a qualifying title or issue itself within the 18-month period, and the share of works by staff versus independent authors has not been calculated. The supplied catalogue contains both founder-authored works and works by other authors. Obtain written confirmation from CLMP on how it applies the staff-authorship test to this platform model before applying. This programme is a consultant-services award, not unrestricted operating cash and not a source for print orders or exclusive-author advances.
 
 
+## Not a current application route
+
+### NEA Grants for Arts Projects — FY2027
+
+Official FY2027 guidelines announcement: https://www.arts.gov/news/press-releases/2025/nea-fy-2027-grants-arts-projects-guidelines-now-available
+
+The FY2027 application deadlines were 12 February and 9 July 2026; both have passed. The NEA's FY2027 guidelines exclude fiscal-sponsor/agent applications and do not allow an unincorporated or for-profit entity to use another eligible organisation to apply on its behalf. This is not a current WaveWeaver application opportunity. Reassess a future cycle only if the actual legal applicant meets the NEA's own eligibility requirements and the project fits an eligible arts discipline.
+
 ## How to structure the funding request
 
 Keep five budgets separate so that a grant for one purpose is not incorrectly presented as covering another:
