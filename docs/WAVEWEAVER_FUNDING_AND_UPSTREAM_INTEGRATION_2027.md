@@ -136,7 +136,7 @@ The three supplied organisation pages are repository catalogues, not three singl
 **Repository:** https://github.com/otwcode/otwarchive
 
 - Purpose: the Archive of Our Own fanworks archive application, including work and chapter publishing and archive/community features.
-- Licence: GNU General Public License version 2 (GPL-2.0); the repository's `LICENSE` file is the June 1991 GPL version 2 text, not GPL-2.0-or-later.
+- Licence: the upstream README declares GPL-2.0-or-later, while the repository's `LICENSE` file contains the GNU GPL version 2 text. These sources do not align cleanly; confirm the intended licence with OTW before reusing code.
 - Architecture: Ruby on Rails application with its own data, search, cache, and deployment stack.
 - The upstream README states that the software currently has no API.
 - Relevance: the strongest domain reference for fanworks, tags, ratings, warnings, chaptered works, comments, and archive discovery.
