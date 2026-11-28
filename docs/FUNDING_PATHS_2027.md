@@ -80,7 +80,22 @@ Important condition: software created with Catalyst Fund money must be made avai
 
 WaveWeaver should ask Lyrasis in writing whether its publishing service and applicant organisation fit the membership and complementary-research-community scope before treating this as an available funding route. A current member institution may be able to lead a collaboration, but do not assume it can pay WaveWeaver as an outside developer from the award; obtain written approval from Lyrasis and the lead applicant first. The open-source condition must be acceptable before applying.
 
-## 4. Amazon Literary Partnership / Literary Magazine Fund — later conditional route
+## 4. NYSTAR Innovation Matching Grants — conditional R&D route for a New York small business
+
+Official page: https://esd.ny.gov/innovation-matching-grants-program
+
+This is not a general-purpose software-development grant. NYSTAR matches a qualifying federal Small Business Innovation Research (SBIR) or Small Business Technology Transfer (STTR) award:
+- Phase I: up to $100,000.
+- Phase II: up to $200,000.
+- The state match cannot exceed 50% of the federal award.
+
+The applicant must be a qualifying New York small business that is resident in New York, independently owned and operated, not dominant in its field, employs 100 or fewer people, and currently operates in New York. It must be actively applying for a participating agency's Phase I or Phase II SBIR/STTR award, or have received a qualifying award within the programme's stated timing window. Recipients must remain headquartered and operate or manufacture in New York for at least two years after successful commercialization. NYSTAR says its funds generally cover commercialization expenses not allowed under SBIR/STTR, such as business planning, patents, and marketing studies.
+
+Round 6 is closed. The programme page says rounds are scheduled to open on the second Wednesday in April and October for one week. The next possible window is therefore April 2027 if that schedule remains in effect; confirm the live programme page before planning an application.
+
+WaveWeaver should not treat this as a current fit merely because it is software. It would first need a genuine research-and-development problem that matches an open federal SBIR/STTR topic and the applicant must meet the small-business rules. The currently surfaced open topics reviewed for this research did not establish a suitable literary-publishing topic. Ordinary implementation of a Wattpad alternative is not, by itself, an SBIR/STTR research project.
+
+## 5. Amazon Literary Partnership / Literary Magazine Fund — later conditional route
 
 CLMP information: https://www.clmp.org/funding-for-publishers/lit-mag-fund/
 
@@ -88,7 +103,7 @@ The US Literary Magazine Fund typically awards $5,000–$15,000 and expects its 
 
 This is not an immediate application route and requires nonprofit status plus a record and mission that meet the programme's criteria. The US application portal currently shows no open call: https://apply.amazonliterarypartnership.com/submit
 
-## 5. Literary Arts Fund — 2027 general operating grant cycle, highly conditional
+## 6. Literary Arts Fund — 2027 general operating grant cycle, highly conditional
 
 Official programme information: https://literaryartsfund.org/grants/
 
