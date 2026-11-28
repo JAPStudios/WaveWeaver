@@ -90,21 +90,16 @@ This is not a direct WaveWeaver funding route unless the actual applicant is its
 
 ## Supplementary support, not cash funding
 
-### CLMP Professional Development Consulting Program
+### CLMP Professional Development Consulting Program — 2027 call open
 
 Programme: https://www.clmp.org/funding-for-publishers/professional-development-consulting-program/
 
-The official page currently describes the 2026 cycle and says information about the 2027 cycle will be available in late fall 2026; no 2027 deadline is published yet. The 2026 application period has closed. The programme provides 10–20 hours with a professional consultant for capacity-building work such as website development, distribution, marketing, fundraising, and operations. It is open to U.S. nonprofit and for-profit publishers, but the award is paid to the consultant rather than as cash to the publisher.
+The 2027 application portal is open until **11 January 2027 at 11:59 p.m. Eastern**. It provides 10–20 hours with a professional consultant for organisational-capacity work, including website development, distribution, marketing, fundraising and operations. Awards are paid directly to the consultant rather than as cash to WaveWeaver Publishing. The consultancy must be completed by 30 November 2027, with a final report due 15 December 2027.
 
-The publisher must meet the programme's literary-publisher criteria, including a recent published title or issue and the required proportion of literary work. The self-publishing and hybrid-publisher exclusions create a material eligibility question for WaveWeaver because the supplied catalogue includes works by the publisher's founder as well as works by other authors. Confirm eligibility with CLMP before applying. This is a service award, not money for hosting, print fulfilment, or author advances.
+Eligibility requires a U.S.-based literary magazine, press or online publisher; a title or issue published in the previous 18 months; more than 50% literary content; no primary focus on children's literature; a confirmed consultant; and no classification as a hybrid publisher or self-publisher. New York publishers that received NYSCA funding for 2027 are ineligible. CLMP's general publisher criteria additionally require more than 50% of published content to be by authors who are not on staff.
 
-## Not a current application route
+WaveWeaver has not yet established that it has published a qualifying title or issue itself within the 18-month period, and the share of works by staff versus independent authors has not been calculated. The supplied catalogue contains both founder-authored works and works by other authors. Obtain written confirmation from CLMP on how it applies the staff-authorship test to this platform model before applying. This programme is a consultant-services award, not unrestricted operating cash and not a source for print orders or exclusive-author advances.
 
-### NEA Grants for Arts Projects — FY2027
-
-Official FY2027 guidelines announcement: https://www.arts.gov/news/press-releases/2025/nea-fy-2027-grants-arts-projects-guidelines-now-available
-
-The FY2027 application deadlines were 12 February and 9 July 2026; both have passed. The NEA's FY2027 guidelines exclude fiscal-sponsor/agent applications and do not allow an unincorporated or for-profit entity to use another eligible organisation to apply on its behalf. This is not a current WaveWeaver application opportunity. Reassess a future cycle only if the actual legal applicant meets the NEA's own eligibility requirements and the project fits an eligible arts discipline.
 
 ## How to structure the funding request
 
