@@ -60,6 +60,8 @@ Repository: https://github.com/otwcode/otwarchive
 
 The WaveWeaver GitHub repository is connected to a published Wix Editor site with Velo enabled. The site context reports a Free plan and lists Wix Forms & Payments, Wix Payments, Wix Invoices V1, and Wix Online Programs. It does not list Wix Stores or a Members Area app.
 
-The current GitHub default branch contains Wix page scripts and site scaffolding. The open draft pull request #1 adds a backend author/work/chapter foundation, but the required Wix SDK packages are not declared in the current package.json, and the commit has no reported CI status checks. The PR itself states that the new module has not been installed, type-checked, linted, or runtime-tested.
+The current GitHub default branch contains Wix page scripts and site scaffolding. Pull request #1 has now been merged. It adds the initial backend author/work/chapter foundation, restricts default web-method permissions to site owners, and declares the Wix SDK dependencies.
 
-Consequently, the backend foundation must not be described as a completed or tested publishing workflow. The next engineering work requires dependency resolution, Wix-site identity/member-flow verification, data-schema validation, and end-to-end testing before merging that backend change.
+GitHub Actions successfully installed the declared dependencies, checked the backend JavaScript syntax, and linted the module. The validation job skipped Wix's postinstall hooks and did not run against the live Wix runtime. The connected Wix site has not had this module runtime-tested, and its app inventory does not show a Members Area app. No live CMS data, page layouts, or published site changes were made by the merge.
+
+The merged code is an initial backend foundation, not a completed publishing workflow. Further work must verify the site's member sign-in and identity flow, validate CMS permissions and schemas, connect the authoring interface, and test end-to-end behaviour on the published Wix site.
