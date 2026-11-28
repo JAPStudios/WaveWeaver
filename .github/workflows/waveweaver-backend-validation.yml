@@ -1,6 +1,9 @@
 name: WaveWeaver backend validation
 
 on:
+  push:
+    branches:
+      - waveweaver/secure-backend-baseline
   pull_request:
     paths:
       - "package.json"
