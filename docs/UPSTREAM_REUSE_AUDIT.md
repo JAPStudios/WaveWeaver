@@ -4,7 +4,7 @@
 
 The requested upstream organisations are LibreOffice, OTW Code, and Wikimedia. The connected GitHub account has read access but no push permission to the repositories returned for these organisations. WaveWeaver itself is writable.
 
-The repository search returned 27 LibreOffice repositories, 16 OTW Code repositories, and at least 400 Wikimedia repositories across the first four result pages. This is a catalogue-level search, not a complete source-code audit of every repository in those organisations.
+The GitHub organisation pages currently list 27 LibreOffice repositories, 16 OTW Code repositories, and 1,967 Wikimedia repositories (checked 28 November 2026). That is a combined catalogue of 2,010 repositories, not a complete source-code audit. Only selected repositories have been inspected in detail; the remainder have not been reviewed or imported.
 
 No upstream source code has been copied into WaveWeaver by this audit.
 
@@ -16,6 +16,7 @@ Repository: https://github.com/wikimedia/VisualEditor
 
 - Purpose: browser-based rich-text editor for HTML documents.
 - Licence: MIT; retain the copyright and permission notice with copied or substantial portions.
+- Repository status: this GitHub repository is a mirror of the project maintained through Wikimedia Gerrit; upstream code contributions follow the Gerrit workflow.
 - Relevance: closest direct candidate for WaveWeaver's in-browser authoring surface.
 - Integration constraint: its own package metadata marks the package private and its build/test workflow uses Grunt. It is not a ready-made Wix npm dependency. A production integration would need a controlled build, an embed/custom-element strategy, accessibility review, sanitization, save/load integration, and browser testing.
 - Decision: candidate for a separately built editor bundle; do not copy its repository wholesale into the Wix Velo site.
