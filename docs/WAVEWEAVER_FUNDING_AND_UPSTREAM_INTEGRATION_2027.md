@@ -21,6 +21,8 @@ FAQ: https://www.mozillafoundation.org/en/what-we-do/grantmaking/fellowship/2027
 - Full application deadline, if invited: 12 March 2027, 11:59 p.m. Pacific time.
 - Fellowship period: begins 1 June 2027 and runs for 12 months.
 - Mozilla plans to award 10 fellowships for the 2027–2028 cohort.
+
+**Participation clarification:** the current FAQ says in-person activities are not mandatory, while the 2027/2028 RFP says attendance at the July 2027 Fellowship kick-off and October 2027 MozFest is mandatory. These official documents conflict. The RFP also describes the programme as remote and says key travel moments are covered. Because the formal RFP states a mandatory attendance requirement, an applicant unable to travel should obtain written confirmation from Mozilla that remote participation is accepted before treating this fellowship as feasible.
 - The closest stated focus area is “Business models for a post-agentic web,” which supports technical work creating alternatives that allow creators, communities, and the open web to be paid without relying on advertising or paywalls.
 
 This is an individual fellowship, not a $125,000 grant to WaveWeaver Publishing. Mozilla says selected individuals must be able to receive funding from a U.S.-based 501(c)(3) organisation. Its FAQ also says funds are paid to individuals, not organisations, and that recipients need a bank account in their own name that can accept U.S. funds. The published FAQ does not say that the applicant must establish a separate nonprofit or use a fiscal sponsor. The applicant must confirm they are legally eligible to receive the award and stipend.
@@ -134,7 +136,7 @@ The three supplied organisation pages are repository catalogues, not three singl
 **Repository:** https://github.com/otwcode/otwarchive
 
 - Purpose: the Archive of Our Own fanworks archive application, including work and chapter publishing and archive/community features.
-- Licence: GPL-2.0-or-later.
+- Licence: GNU General Public License version 2 (GPL-2.0); the repository's `LICENSE` file is the June 1991 GPL version 2 text, not GPL-2.0-or-later.
 - Architecture: Ruby on Rails application with its own data, search, cache, and deployment stack.
 - The upstream README states that the software currently has no API.
 - Relevance: the strongest domain reference for fanworks, tags, ratings, warnings, chaptered works, comments, and archive discovery.
