@@ -65,3 +65,12 @@ The current GitHub default branch contains Wix page scripts and site scaffolding
 GitHub Actions successfully installed the declared dependencies, checked the backend JavaScript syntax, and linted the module. The validation job skipped Wix's postinstall hooks and did not run against the live Wix runtime. The connected Wix site has not had this module runtime-tested, and its app inventory does not show a Members Area app. No live CMS data, page layouts, or published site changes were made by the merge.
 
 The merged code is an initial backend foundation, not a completed publishing workflow. Further work must verify the site's member sign-in and identity flow, validate CMS permissions and schemas, connect the authoring interface, and test end-to-end behaviour on the published Wix site.
+
+## Verified repository access and licence clarifications
+
+- The connected GitHub identity has `pull: true` and `push: false` for the inspected LibreOffice, OTW Code, and Wikimedia repositories. It has push permission for `JAPStudios/WaveWeaver`. Therefore upstream commits cannot be pushed to those organisations from this connection.
+- `LibreOffice/online` identifies itself as a read-only GitHub mirror and directs contributors to LibreOffice Gerrit for development. A GitHub pull request against that mirror is not the contribution route.
+- `otwcode/otwarchive` states its licence as GPL-2.0-or-later. This is more precise than describing it simply as GPL version 2; source reuse must comply with the applicable GPL version and distribution obligations.
+- `wikimedia/VisualEditor` describes itself as a standalone browser-based rich HTML editor and provides an MIT licence. The licence permits reuse subject to retaining the required copyright and permission notices; the package/build and Wix integration constraints above still apply.
+- These checks do not establish that every repository in the three organisations has been reviewed. Each additional candidate requires its own code, licence, dependency, maintenance, and security assessment before any source is incorporated.
+
