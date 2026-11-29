@@ -126,6 +126,17 @@ The integration is not complete until all of these pass:
 - Public rendering uses sanitized output and does not expose editor-only state.
 - The editor works in the actual Wix HTML Component sandbox at mobile and desktop viewport sizes.
 
-## 8. Current execution boundary
+## 8. Wix site inspection (2026-11-29)
+
+The published WaveWeaver site was inspected through Wix's site-context page-list API:
+
+- The static-page list returned 13 pages: About, Diverse Literature, FAQ, Fanfiction, Fantasy, Historical Fiction, Home, Humour, Non-Fiction, Romance, Science Fiction, WaveWeaver Originals, and Werewolf.
+- The dynamic-page list returned no pages.
+- None of the returned static pages was identified as an authoring or editor page.
+- The current GitHub page-code tree contains no page-code file clearly named for authoring, writing, or editing.
+
+This inspection does not prove that no app-managed or member-only Wix page exists: Wix's static-page API omits some app-managed pages. It does establish that the authoring page and its HTML Component cannot be identified from the currently exposed page list or repository page-code filenames. Do not ask the site owner to supply an element ID before checking the page itself, and do not invent an ID. The next technical step is to inspect the actual authoring page in the Wix Editor or establish that the page must first be created.
+
+## 9. Current execution boundary
 
 This design can be committed to the repository now. A tested implementation cannot honestly be claimed until the Wix HTML Component ID and collection configuration are confirmed and the Wix Local Editor build/test environment is available. The previously checked Remote Desktop connection had no available device, so no local Wix CLI or browser test has been run.
