@@ -1,6 +1,6 @@
 # WaveWeaver Publishing — funding and upstream recheck
 
-Research date: 28 November 2026
+Research date: 29 November 2026
 
 ## Operating scope
 
@@ -33,9 +33,9 @@ This is an individual artist commission, not unrestricted publisher or platform 
 Official guidelines: https://www.clmp.org/funding-for-publishers/professional-development-consulting-program/
 Application portal: https://clmp.submittable.com/submit
 
-The 2027 deadline is 11 January 2027 at 11:59 p.m. ET. The programme supports 10–20 hours of consulting for eligible literary magazines and presses. The award is paid directly to the consultant, not to the publisher as unrestricted cash. The publisher must have published at least one title or issue in the preceding 18 months, be primarily literary (more than 50% of published work in the listed literary genres), not primarily publish children's literature, and not be a hybrid publisher or self-publisher. A consultant must be confirmed before applying. New York publishers that received NYSCA funding for 2027 are ineligible.
+The 2027 application opened on 9 November 2026 and closes 11 January 2027 at 11:59 p.m. ET. The programme supports 10–20 hours of consulting for eligible U.S.-based literary magazines and presses. The award is paid directly to the consultant, not to the publisher as unrestricted cash. The current 2027 guidelines require the publisher to have published at least one title or issue in the preceding 18 months and to have more than 50% of its published work in fiction, poetry, creative nonfiction, drama, and/or literary reviews. Publishers primarily publishing children's literature, hybrid publishers, and self-publishers are excluded. A consultant must be confirmed before applying. New York publishers that received NYSCA funding for 2027 are ineligible. Both nonprofit and for-profit publishers may apply; nonprofit status is not a requirement.
 
-WaveWeaver Publishing's qualifying publication history and published-work composition have not been established. The catalogue includes founder-authored work as well as works by other authors, so the self-publisher test needs a written determination from CLMP before treating this as eligible. The programme could fund expert work on publishing operations, distribution, fundraising, or website development if the publisher qualifies; it is not direct platform-development cash.
+The 2027 published guidelines state these eligibility tests directly and do not require a separate written eligibility determination. The publication-window and literary-content tests are assessed against the press's actual publication record; WaveWeaver's existence as a publishing service is a separate fact and should not be described as unestablished. The 2027 guidelines exclude self-publishers but do not further define that term on the published page. A 2026 programme information-session document described self-publishers using a staff-authorship threshold, but that wording should not be presented as a confirmed 2027 rule. If a specific classification remains unclear, ask CLMP about that point rather than treating a written determination as a programme requirement. The programme can fund consultant work on publishing operations, distribution, fundraising, or website development if the publisher qualifies; it is not direct platform-development cash.
 
 ### Lyrasis Catalyst Fund 2027
 
