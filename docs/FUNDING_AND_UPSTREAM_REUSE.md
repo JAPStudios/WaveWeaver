@@ -8,6 +8,46 @@ WaveWeaver is an entirely free digital publishing alternative to Wattpad. Author
 
 The platform also contemplates authoring inside WaveWeaver, cover design through Terracotta, educationally interactive literature through Engzen, and physical-book listings through Sweet Shop: Digital Pantry with possible pickup/delivery arrangements involving UnterSous. These partner workflows must be described as planned until operating integrations and agreements are verified.
 
+## 2027 opportunity update (checked November 29, 2026)
+
+### CLMP 2027 Professional Development Consulting Program — strongest route that does not require nonprofit status or a fiscal sponsor
+
+- Applications opened November 9, 2026 and close January 11, 2027 at 11:59 p.m. ET.
+- Applicants must be U.S.-based literary magazines or presses, have published at least one title or issue in the previous 18 months, publish more than 50% fiction, poetry, creative nonfiction, drama, and/or literary reviews, and not primarily publish children's literature.
+- Hybrid publishers and self-publishers are excluded. The applicant must have a consultant confirmed before applying.
+- Support pays for 10–20 hours with a professional consultant in areas such as website development, distribution, marketing, fundraising, strategic planning, and operations. Funds are paid directly to the consultant, not to the publisher.
+- Unlike the New York State NYTAP regrant, this program does not state a nonprofit or fiscal-sponsor requirement. It is therefore the first CLMP route to investigate if WaveWeaver Publishing's actual legal and publishing status does not meet the NYTAP nonprofit condition.
+- Eligibility still depends on CLMP's classification of WaveWeaver as a literary press and whether its catalogue meets the literary-content and self-publishing tests. The supplied catalogue contains works by the project owner and related authors as well as planned outside-author publishing; calculate the share by actual published titles and ask CLMP how it defines "authors on staff" before representing the catalogue as eligible.
+
+Official guidelines: https://www.clmp.org/funding-for-publishers/professional-development-consulting-program/
+
+### CLMP / NYSCA NYTAP 2027 Regrant — direct project funding, but nonprofit gate remains
+
+The 2027 submission portal is open and lists awards of $2,500, $5,000, or $7,500. The application deadline is January 11, 2027 at 11:59 p.m. ET. This route requires a New York-based literary press and nonprofit status or a New York fiscal sponsor, plus the publication-history and literary-content tests described below. Do not treat the portal being open as confirmation that WaveWeaver qualifies.
+
+Official program page: https://www.clmp.org/funding-for-publishers/nysca-nytap-regrant-program/
+2027 portal: https://clmp.submittable.com/submit
+
+### Interledger Foundation 2027 Digital Financial Services Grant — large award, but not a normal publisher grant
+
+- The Foundation expects to award up to three grants of USD $350,000 for 18-month implementation projects.
+- Phase 1 closes December 11, 2026 at 11:59 p.m. ET.
+- The applicant profile is regulated or regulation-ready financial service providers, including credit unions, remittance providers, community development financial institutions, digital-wallet providers, and similar entities.
+- The project must be ready to integrate Interledger's Rhyza and Open Payments infrastructure, establish network connections, and test payment services with real users or partners. The grant can support technical integration, regulatory/compliance readiness, and real-world pilots.
+- WaveWeaver is a literary publishing platform, not an established financial service provider based on the available project information. This is not a credible direct application unless the applicant independently meets the financial-service-provider and regulatory-readiness criteria. An author-support payout feature alone does not establish eligibility.
+- This 2027 Digital Financial Services Grant is separate from the older Grant for the Web program, which remains closed and is expected to reopen in 2027.
+
+Official 2027 announcement: https://interledger.org/blog/2027-digital-financial-services-grant-now-open/
+
+### Lyrasis Catalyst Fund 2027 — institutional/open-infrastructure route
+
+- The 2027 cycle opens January 11 and closes March 7, 2027. The announced categories are Small Grants up to $14,999 and Large Grants from $15,000 to $50,000; the total 2027 fund is $250,000.
+- Only current Lyrasis member organizations may submit proposals and receive awards. A library, archive, museum, research organization, or other eligible member could lead a project with WaveWeaver as a collaborator if the project advances the member's mission.
+- Staff wages may be included, but overhead and indirect expenses are excluded. Software created with Catalyst funds must be made available royalty-free under an open-source license in a public repository.
+- A proposal could focus on accessible authoring, digital literary collections, preservation, or open publishing infrastructure. Confirm membership and project eligibility with Lyrasis before preparing a proposal.
+
+Official information: https://lyrasis.org/catalyst-fund/ and https://lyrasis.org/catalyst-fund-faq/
+
 ## Funding routes
 
 ### 1. CLMP / NYSCA NYTAP Regrant Program — strongest direct publisher fit to investigate
