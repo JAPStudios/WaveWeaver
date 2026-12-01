@@ -6,7 +6,7 @@ Funding opportunity reviewed: NSF solicitation 26-506, PESOSE
 
 ## Project definition
 
-WaveWeaver is intended to be a free publishing and writing service. Authors create and publish narratives through the service. Readers can discover works and, where an author enables physical editions, order copies using an author-set reader price. WaveWeaver Publishing is the publishing business name (DBA) associated with the publishing operation. The stated model is that authors are not charged for publishing and retain their independent work; the publishing operation coordinates printing and shipping.
+WaveWeaver is intended to be a free publishing and writing service. Authors create and publish narratives through the service. Readers can discover works and, where an author enables physical editions, order copies using an author-set reader price. WaveWeaver does publishing business as WaveWeaver Publishing (DBA). The stated model is that authors are not charged for publishing and retain their independent work; the publishing operation coordinates printing and shipping.
 
 The catalogue is intended to include fiction, poetry and nonfiction; serial narratives, short stories, journals, collaborative writing, interactive/choice-based literature and educationally interactive literature. The examples supplied for the project include original concepts and works based on established entertainment franchises. They demonstrate intended breadth, but they do not by themselves establish publication rights or permission to commercially print derivative works.
 
