@@ -96,3 +96,52 @@ Repository tree and files reviewed:
 - https://github.com/JAPStudios/WaveWeaver/blob/main/src/backend/permissions.json
 - https://github.com/JAPStudios/WaveWeaver/blob/main/.github/workflows/waveweaver-backend-validation.yml
 - https://github.com/JAPStudios/WaveWeaver/blob/main/package.json
+
+
+## Additional verified funding routes and eligibility gates
+
+Status date: 1 December 2026. These routes are separate from PESOSE and must not be treated as interchangeable sources of operating cash.
+
+### CLMP 2027 Professional Development Consulting Program
+
+The 2027 cycle closes 11 January 2027 at 11:59 p.m. ET. It supports 10–20 hours with a professional consultant for organizational-capacity work such as distribution, website development, fundraising, marketing and operations. The applicant must be a US-based literary magazine or press, have published at least one title or issue within the previous 18 months, publish more than 50% fiction, poetry, creative nonfiction, drama and/or literary reviews, not be a hybrid publisher or self-publisher, and have a consultant confirmed before applying. Award funds are paid directly to the consultant, not as unrestricted cash to the publisher. Eligibility depends on WaveWeaver's actual publication record and publishing model.
+
+Official guidelines: https://www.clmp.org/funding-for-publishers/professional-development-consulting-program/
+
+### CLMP / NYSCA 2027 NYTAP Regrant
+
+The 2027 application deadline is 11 January 2027 at 11:59 p.m. ET. Awards are $2,500, $5,000 or $7,500 for capacity-building projects, not routine publishing expenses. Applicants must be New York State-based literary magazines or presses, be nonprofit organizations or use a New York-based fiscal sponsor, have published at least one title or issue in the previous 18 months, publish primarily literary work (over 50% fiction, poetry, creative nonfiction, drama and/or literary reviews), and not be hybrid publishers or self-publishers. A DBA is not a separate legal applicant. If the actual applicant is a for-profit business, this route is unavailable without a qualifying nonprofit applicant structure; if the project owner does not want a fiscal sponsor, the applicant itself must satisfy the nonprofit requirement.
+
+Official guidelines: https://www.clmp.org/funding-for-publishers/nysca-nytap-regrant-program/
+
+### Lyrasis Catalyst Fund 2027
+
+The cycle opens 11 January 2027 and closes 7 March 2027. The two categories are Small Grants up to $14,999 and Large Grants from $15,000 to $50,000. Only Lyrasis members may submit. The fund favours community-driven projects with cross-institutional value, open infrastructure, open source and benefit to libraries, archives, museums and related research communities. A proposal would need a clearly defined shared-infrastructure use case and membership eligibility; the fund is not a general subsidy for the publishing business.
+
+Official programme: https://lyrasis.org/catalyst-fund/  
+Official FAQ: https://lyrasis.org/catalyst-fund-faq/
+
+### Interledger Foundation 2027 Digital Financial Services Grant
+
+The expression-of-interest deadline is 11 December 2026 at 11:59 p.m. ET. Up to three awards of $350,000 may support an 18-month implementation integrating Interledger/Rhyza and Open Payments into a real-world digital financial service. The programme is aimed at financial-service providers with technical, operational and regulatory readiness. It is not a fit for WaveWeaver's publishing platform unless the actual applicant is a qualifying financial-service provider and the funded project is a genuine payment-network deployment. It must not be presented as general software-development funding.
+
+Official programme: https://www.interledger.org/grant/innovation/financial-services/  
+Eligibility and EOI: https://submit.interledger.org/submit/369477/2027-digital-financial-services-grant-expression-of-interest/eligibility
+
+### Funding order and practical decision
+
+1. Determine the actual legal applicant, its legal form, ownership/control, tax classification, authority to contract and ability to receive restricted grant funds. WaveWeaver Publishing is the publishing DBA, not automatically a separate legal entity.
+2. For publishing-specific support, check the CLMP 2027 consulting programme first only if the publication-history, literary-share, publisher-type and consultant requirements can be documented. Treat it as paid consultancy rather than cash operating capital.
+3. Check NYTAP only if the legal applicant itself is a qualifying nonprofit and all publication and literary-share tests are met. Do not assume a not-for-profit operating intention satisfies a nonprofit legal-status test.
+4. Consider Lyrasis only if membership is obtained and the proposal benefits its library/archive/museum/research community beyond WaveWeaver alone.
+5. Treat PESOSE as the principal technical grant candidate only after identifying one existing open-source software product, choosing its licence, demonstrating actual users and independent contributors, establishing build/test/security processes, and confirming applicant and PI eligibility.
+6. Do not pursue the Interledger award as general WaveWeaver funding. Its use case and applicant requirements are specific to operational financial-service providers.
+7. For physical-book fulfilment and exclusive author contracts, build separate per-order and per-contract budgets. None of the listed opportunities guarantees unrestricted cash for printing, postage, returns, author advances or multi-year exclusive contracts.
+
+## Copyright and catalogue-rights correction
+
+Original human-authored writing is generally protected by US copyright automatically once fixed in a tangible medium. Registration is a separate process that can provide important legal benefits; it is not what initially creates copyright. An attorney can advise and assist with registration when authorized, but a blanket promise that attorneys will register every user's work or guarantee every user's rights is not a substitute for an author-controlled rights agreement and work-by-work review.
+
+WaveWeaver should obtain an explicit, limited licence from each author for hosting, displaying, distributing and, when selected, printing and fulfilling that author's work, while stating clearly that the author retains ownership of independent work. The author should authorize any registration request and approve the work and claimant details. A registration does not clear third-party rights in franchise characters, settings or other protected expression. Works inspired by or based on franchises—including fanfiction intended for commercial print—need separate rights review before being offered for sale or physical fulfilment.
+
+Official US Copyright Office explanation: https://www.copyright.gov/what-is-copyright/
