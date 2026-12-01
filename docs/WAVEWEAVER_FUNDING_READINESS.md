@@ -162,6 +162,20 @@ The next Literary Magazine Fund application cycle is expected in spring 2027. Th
 
 Official programme: https://www.clmp.org/funding-for-publishers/lit-mag-fund/
 
+### Lyrasis Catalyst Fund 2027
+
+The 2027 cycle opens 11 January and closes 7 March 2027. The programme has Small Grants up to $14,999 and Large Grants from $15,000 to $50,000; only current Lyrasis members may apply. It supports member projects with community-wide value, open infrastructure, open source and cross-institutional collaboration, particularly for libraries, archives, museums and related research communities. This is a plausible route only for a clearly scoped shared digital-literature or archival infrastructure project with a demonstrated benefit to those communities and membership eligibility; it is not general publishing-business funding.
+
+Official programme: https://lyrasis.org/catalyst-fund/  
+Official FAQ: https://lyrasis.org/catalyst-fund-faq/
+
+### Open Technology Fund Internet Freedom Fund
+
+The Internet Freedom Fund accepts concept notes on a rolling basis and supports technology development, applied research and digital-security work related to internet freedom. Its published award range is $10,000–$900,000 for up to 24 months, with many applicants seeking $50,000–$200,000 for 6–12 months. Individuals and for-profit or nonprofit organizations may apply, but the project must directly fit OTF's internet-freedom remit. This is not a general grant for a free publishing platform or a broad competitor suite. It could be relevant only for a distinct WaveWeaver component that demonstrably addresses censorship resistance, secure access, privacy or safety for at-risk users.
+
+Official programme: https://www.opentech.fund/funds/internet-freedom-fund/  
+Application guide: https://docs.opentech.fund/otf-application-guidebook/our-funds-and-fellowships/internet-freedom-fund
+
 ### EDA Build to Scale FY2027 — not direct WaveWeaver operating funding
 
 The FY2027 Build to Scale opportunity closes 26 February 2027 at 4:59 p.m. ET. Emerging Path offers up to $1 million and Growth Path up to $7 million, but applications must be submitted by eligible regional ecosystem entities (such as states, local governments or state-supported nonprofit/academic/public-private/economic-development organizations), not individuals. The programme requires a 50% match and funds regional innovation-support operations; award funds cannot be passed directly to startup beneficiaries or used for their general operating expenses. It is therefore not a direct grant for WaveWeaver's publishing or software-development costs. It would only be relevant if a qualifying regional programme independently chose to support a technology ecosystem initiative that included the project.
@@ -175,4 +189,6 @@ Official FY2027 notice: https://www.eda.gov/sites/default/files/2026-11/FY27_B2S
 - Assess CLMP's 2027 consulting programme only if the publisher has a qualifying publication record, more than 50% eligible literary content, is neither hybrid nor self-publishing, and can name a consultant before applying. The award pays the consultant directly.
 - Assess NYTAP only if the actual applicant is itself a qualifying nonprofit and meets the literary-content, publication-history and publisher-type tests. No applicant entity is presumed here.
 - Treat the Amazon Literary Partnership as a future conditional option, not current available money.
+- Consider Lyrasis only with current membership and a shared-infrastructure project serving its member communities.
+- Consider OTF only for a separately scoped internet-freedom, censorship-resistance, privacy or digital-security project.
 - Do not build a budget around EDA Build to Scale unless a qualifying regional applicant, required match and genuinely regional programme are already available.
