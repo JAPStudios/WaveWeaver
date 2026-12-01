@@ -3,10 +3,16 @@ name: WaveWeaver backend and page-code validation
 on:
   push:
     branches:
-      - waveweaver/secure-backend-baseline
+      - main
+      - waveweaver/**
+      - repair/**
+      - engineering/**
+      - research/**
+      - funding/**
   pull_request:
     paths:
       - "package.json"
+      - "package-lock.json"
       - "src/backend/**"
       - "src/pages/**"
       - ".github/workflows/waveweaver-backend-validation.yml"
