@@ -20,7 +20,7 @@ export default function DocsTopBar({ query, onQueryChange, user, onSignOut, onNe
 
     return (
         <header className="sticky top-0 z-30 border-b border-[#2f3033] bg-[#131314]">
-            <div className="flex h-16 items-center gap-1 px-2 sm:px-4 hidden">
+            <div className="flex h-16 items-center gap-1 px-2 sm:px-4">
                 <DropdownMenu>
                     <DropdownMenuTrigger asChild>
                         <button
@@ -91,7 +91,7 @@ export default function DocsTopBar({ query, onQueryChange, user, onSignOut, onNe
                     aria-label="Help"
                     className="hidden h-10 w-10 place-items-center rounded-full text-[#c4c7c5] transition hover:bg-white/10 sm:grid">
 
-                    <HelpCircle className="h-5 w-5 hidden" />
+                    <HelpCircle className="h-5 w-5" />
                 </button>
 
                 <DropdownMenu>
@@ -99,7 +99,7 @@ export default function DocsTopBar({ query, onQueryChange, user, onSignOut, onNe
                         <button
                             type="button"
                             aria-label="Account"
-                            className="ml-1 grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#8ab4f8] text-sm font-medium text-[#062e6f] ring-2 ring-transparent transition hover:ring-white/20 hidden">
+                            className="ml-1 grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#8ab4f8] text-sm font-medium text-[#062e6f] ring-2 ring-transparent transition hover:ring-white/20">
 
                             {initial}
                         </button>
