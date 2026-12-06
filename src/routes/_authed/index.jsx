@@ -13,7 +13,6 @@ export const Route = createFileRoute("/_authed/")({
         meta: [
             { title: "WaveWeaver Docs" },
             { name: "description", content: "Write, format and keep your literature in one place." }]
-
     }),
     component: DocsHome
 });
@@ -33,10 +32,9 @@ function FilterChip({ active, onClick, children }) {
                 "rounded-full px-3 py-1 text-xs transition",
                 active ? "bg-[#8ab4f8] text-[#062e6f]" : "text-[#c4c7c5] hover:bg-white/10"
             )}>
-
             {children}
-        </button>);
-
+        </button>
+    );
 }
 
 function DocsHome() {
@@ -92,7 +90,7 @@ function DocsHome() {
         filter((doc) => search ? (doc.title || "").toLowerCase().includes(search) : true);
 
     return (
-        <div className="min-h-screen bg-[#131314] hidden">
+        <div className="min-h-screen bg-[#131314]">
             <DocsTopBar
                 query={query}
                 onQueryChange={setQuery}
@@ -100,10 +98,9 @@ function DocsHome() {
                 onSignOut={() => logout()}
                 onNewDocument={() => handleCreate(TEMPLATES[0])} />
 
-
-            <main className="mx-auto w-full max-w-[1120px] px-4 pb-24 sm:px-8 hidden">
+            <main className="mx-auto w-full max-w-[1120px] px-4 pb-24 sm:px-8">
                 <section className="pt-8">
-                    <h1 className="mb-4 text-sm font-medium text-[#e3e3e3] hidden">Start a new document</h1>
+                    <h1 className="mb-4 text-sm font-medium text-[#e3e3e3]">Start a new document</h1>
                     <TemplateStrip onCreate={handleCreate} />
                 </section>
 
@@ -137,10 +134,8 @@ function DocsHome() {
                             onRename={handleRename}
                             onDelete={handleDelete}
                             onStar={handleStar} />
-
                     }
                 </section>
             </main>
         </div>);
-
 }
