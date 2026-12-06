@@ -1,0 +1,49 @@
+{
+    "name": "Document",
+    "type": "object",
+    "properties": {
+        "title": {
+            "type": "string",
+            "default": "Untitled document",
+            "description": "Document name shown in the library and editor"
+        },
+        "content": {
+            "type": "string",
+            "default": "",
+            "description": "Rich text HTML of the document body"
+        },
+        "template": {
+            "type": "string",
+            "description": "Template the document was started from"
+        },
+        "word_count": {
+            "type": "number",
+            "default": 0
+        },
+        "starred": {
+            "type": "boolean",
+            "default": false
+        },
+        "last_opened": {
+            "type": "string",
+            "format": "date-time"
+        }
+    },
+    "required": [
+        "title"
+    ],
+    "rls": {
+        "create": {
+            "created_by_id": "{{user.id}}"
+        },
+        "read": {
+            "created_by_id": "{{user.id}}"
+        },
+        "update": {
+            "created_by_id": "{{user.id}}"
+        },
+        "delete": {
+            "created_by_id": "{{user.id}}"
+        }
+    }
+}
