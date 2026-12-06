@@ -80,9 +80,9 @@ export default function DocsList({ docs, emptyLabel, onOpen, onCreate, onRename,
                                         onOpen(doc);
                                     }
                                 }}
-                                className="grid cursor-pointer grid-cols-[minmax(0,1fr)_88px] items-center gap-2 rounded-lg px-3 py-2 outline-none transition hover:bg-[#1e1f20] focus-visible:bg-[#1e1f20] sm:grid-cols-[minmax(0,1fr)_150px_140px_88px] hidden">
+                                className="grid cursor-pointer grid-cols-[minmax(0,1fr)_88px] items-center gap-2 rounded-lg px-3 py-2 outline-none transition hover:bg-[#1e1f20] focus-visible:bg-[#1e1f20] sm:grid-cols-[minmax(0,1fr)_150px_140px_88px]">
 
-                                <div className="flex min-w-0 items-center gap-3 hidden">
+                                <div className="flex min-w-0 items-center gap-3">
                                     <span className="grid h-8 w-8 shrink-0 place-items-center rounded bg-[#282a2c]">
                                         <FileText className="h-4 w-4 text-[#8ab4f8]" />
                                     </span>
@@ -105,7 +105,7 @@ export default function DocsList({ docs, emptyLabel, onOpen, onCreate, onRename,
 
                                 <div className="hidden text-xs text-[#c4c7c5] sm:block">{formatOpened(doc.last_opened)}</div>
 
-                                <div className="flex items-center justify-end gap-0.5 hidden">
+                                <div className="flex items-center justify-end gap-0.5">
                                     <button
                                         type="button"
                                         aria-label={doc.starred ? "Remove from starred" : "Add to starred"}
@@ -129,7 +129,7 @@ export default function DocsList({ docs, emptyLabel, onOpen, onCreate, onRename,
                                                 type="button"
                                                 aria-label={`More actions for ${doc.title || "document"}`}
                                                 onClick={(e) => e.stopPropagation()}
-                                                className="grid h-8 w-8 place-items-center rounded-full text-[#c4c7c5] transition hover:bg-white/10 hidden">
+                                                className="grid h-8 w-8 place-items-center rounded-full text-[#c4c7c5] transition hover:bg-white/10">
 
                                                 <MoreVertical className="h-4 w-4" />
                                             </button>
