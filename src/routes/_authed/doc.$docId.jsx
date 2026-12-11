@@ -76,6 +76,9 @@ function DocumentPage() {
 
     useEffect(() => {
         let alive = true;
+        contentLoaded.current = false;
+        setDoc(null);
+        setMissing(false);
         setLoading(true);
         base44.entities.Document.get(docId)
             .then((found) => {
