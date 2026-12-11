@@ -76,6 +76,8 @@ function DocumentPage() {
 
     useEffect(() => {
         let alive = true;
+        clearTimeout(timer.current);
+        pending.current = {};
         contentLoaded.current = false;
         if (editorRef.current) editorRef.current.innerHTML = "";
         setDoc(null);
@@ -124,6 +126,7 @@ function DocumentPage() {
         () => () => {
             clearTimeout(timer.current);
             const payload = pending.current;
+            pending.current = {};
             if (Object.keys(payload).length) {
                 base44.entities.Document.update(docId, payload).catch(() => { });
             }
