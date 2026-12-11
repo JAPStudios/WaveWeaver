@@ -36,14 +36,17 @@ function DocumentPage() {
     const [zoom, setZoom] = useState(1);
 
     const flush = useCallback(async () => {
-        const payload = pending.current;
-        if (!Object.keys(payload).length) return;
+        const payload = { ...pending.current };
+        if (!Object.keys(payload).length) return true;
         pending.current = {};
         try {
             await base44.entities.Document.update(docId, payload);
-            setStatus("saved");
+            setStatus(Object.keys(pending.current).length ? "saving" : "saved");
+            return true;
         } catch {
+            pending.current = { ...payload, ...pending.current };
             setStatus("error");
+            return false;
         }
     }, [docId]);
 
@@ -283,6 +286,7 @@ function DocumentPage() {
                     title={title}
                     onTitleChange={handleTitleChange}
                     status={status}
+                    onRetrySave={flush}
                     user={user}
                     starred={!!doc?.starred}
                     onToggleStar={handleToggleStar}
@@ -323,7 +327,7 @@ function DocumentPage() {
             </div>
 
             <div className="print-hide flex h-8 shrink-0 items-center justify-between border-t border-[#2f3033] bg-[#1e1f20] px-3 text-[11px] text-[#9aa0a6]">
-                <span>Page 1 of 1</span>
+                <span>WaveWeaver Docs</span>
                 <button
                     type="button"
                     onClick={() => setDialog("wordcount")}
