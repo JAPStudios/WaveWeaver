@@ -77,6 +77,7 @@ function DocumentPage() {
     useEffect(() => {
         let alive = true;
         contentLoaded.current = false;
+        if (editorRef.current) editorRef.current.innerHTML = "";
         setDoc(null);
         setMissing(false);
         setLoading(true);
@@ -101,7 +102,7 @@ function DocumentPage() {
     }, [docId]);
 
     useEffect(() => {
-        if (doc && editorRef.current && !contentLoaded.current) {
+        if (doc && doc.id === docId && editorRef.current && !contentLoaded.current) {
             editorRef.current.innerHTML = doc.content || "";
             contentLoaded.current = true;
             setStats(computeStats());
