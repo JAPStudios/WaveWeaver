@@ -131,15 +131,28 @@ function readZipDirectory(bytes) {
   return entries;
 }
 
-async function readZipText(entries, path) {
+async function readZipBytes(entries, path) {
   const entry = entries.get(path);
   if (!entry) return null;
-  if (entry.method === 0) return new TextDecoder().decode(entry.compressed);
+  if (entry.method === 0) return entry.compressed;
   if (entry.method !== 8 || typeof DecompressionStream === "undefined") {
     throw new Error("This browser cannot decompress this document archive.");
   }
   const stream = new Blob([entry.compressed]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
-  return new TextDecoder().decode(await new Response(stream).arrayBuffer());
+  return new Uint8Array(await new Response(stream).arrayBuffer());
+}
+
+async function readZipText(entries, path) {
+  const bytes = await readZipBytes(entries, path);
+  return bytes ? new TextDecoder().decode(bytes) : null;
+}
+
+function bytesToBase64(bytes) {
+  let binary = "";
+  for (let offset = 0; offset < bytes.length; offset += 0x8000) {
+    binary += String.fromCharCode(...bytes.subarray(offset, offset + 0x8000));
+  }
+  return btoa(binary);
 }
 
 async function importEpub(file) {
@@ -188,20 +201,66 @@ async function importDocx(file) {
   return paragraphs.join("");
 }
 
+async function importOdt(file) {
+  const entries = readZipDirectory(new Uint8Array(await file.arrayBuffer()));
+  const xml = await readZipText(entries, "content.xml");
+  if (!xml) throw new Error("The OpenDocument file does not contain readable content.");
+  const parsed = new DOMParser().parseFromString(xml, "application/xml");
+  const namespace = "urn:oasis:names:tc:opendocument:xmlns:text:1.0";
+  const blocks = [...parsed.getElementsByTagName("*")].filter((node) =>
+    node.namespaceURI === namespace && ["h", "p"].includes(node.localName)
+  );
+  const content = blocks.map((block) => {
+    const heading = block.localName === "h";
+    const level = Math.min(6, Math.max(1, Number(block.getAttributeNS(namespace, "outline-level")) || 1));
+    const tag = heading ? `h${level}` : "p";
+    return `<${tag}>${escapeHtml(block.textContent || "")}</${tag}>`;
+  }).filter((block) => !/<(?:p|h[1-6])><\/(?:p|h[1-6])>/.test(block));
+  if (!content.length) throw new Error("No readable paragraphs were found in this OpenDocument file.");
+  return content.join("");
+}
+
+async function importCbz(file) {
+  const entries = readZipDirectory(new Uint8Array(await file.arrayBuffer()));
+  const images = [...entries.keys()]
+    .filter((path) => /\.(png|jpe?g|gif|webp)$/i.test(path) && !path.startsWith("__MACOSX/"))
+    .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+  if (!images.length) throw new Error("No comic page images were found in this CBZ archive.");
+  const pages = [];
+  let totalBytes = 0;
+  for (const [index, path] of images.entries()) {
+    const bytes = await readZipBytes(entries, path);
+    if (!bytes) continue;
+    totalBytes += bytes.length;
+    if (totalBytes > 7 * 1024 * 1024) {
+      throw new Error("This CBZ is too large to store as one editable document. Split it into smaller volumes and import each volume separately.");
+    }
+    const extension = path.split(".").pop().toLowerCase();
+    const mime = extension === "jpg" ? "jpeg" : extension;
+    pages.push(`<p><img src="data:image/${mime};base64,${bytesToBase64(bytes)}" alt="Page ${index + 1}" /></p>`);
+  }
+  return sanitizeHtml(pages.join(""));
+}
+
 async function readImportedFile(file) {
   const extension = file.name.split(".").pop()?.toLowerCase();
+  if (file.size > 10 * 1024 * 1024) {
+    throw new Error("The selected file exceeds the 10 MB import limit.");
+  }
   if (["mobi", "azw", "azw3", "kfx"].includes(extension)) {
     throw new Error("Kindle files must first be unpacked with KindleUnpack when they are non-DRM files, then imported as HTML or EPUB. DRM-protected files are not supported.");
   }
   if (extension === "epub") return importEpub(file);
   if (extension === "docx") return importDocx(file);
+  if (extension === "odt") return importOdt(file);
+  if (extension === "cbz") return importCbz(file);
   if (["html", "htm"].includes(extension)) return sanitizeHtml(await file.text());
   if (["md", "markdown"].includes(extension)) return markdownToHtml(await file.text());
   if (extension === "txt") {
     return (await file.text()).replace(/\r\n?/g, "\n").split(/\n{2,}/)
       .map((paragraph) => `<p>${escapeHtml(paragraph).replace(/\n/g, "<br />")}</p>`).join("");
   }
-  throw new Error("Supported files: TXT, Markdown, HTML, EPUB and DOCX.");
+  throw new Error("Supported files: TXT, Markdown, HTML, EPUB, DOCX, ODT and CBZ.");
 }
 
 export default function ImportDialog({ open, onOpenChange, onImport }) {
@@ -246,7 +305,7 @@ export default function ImportDialog({ open, onOpenChange, onImport }) {
         <input
           ref={inputRef}
           type="file"
-          accept=".txt,.md,.markdown,.html,.htm,.epub,.docx,.mobi,.azw,.azw3,.kfx"
+          accept=".txt,.md,.markdown,.html,.htm,.epub,.docx,.odt,.cbz,.mobi,.azw,.azw3,.kfx"
           onChange={handleFile}
           className="hidden"
         />
@@ -259,7 +318,7 @@ export default function ImportDialog({ open, onOpenChange, onImport }) {
             {busy ? "Reading document…" : "Choose a document file"}
           </p>
           <p className="mt-1 text-xs leading-relaxed text-[#9aa0a6]">
-            TXT, Markdown, HTML, EPUB and DOCX are supported. EPUB chapters and Word paragraphs are extracted into an editable document.
+            TXT, Markdown, HTML, EPUB, DOCX, ODT and CBZ are supported. EPUB chapters, document text and comic pages are extracted into editable content.
           </p>
           <Button
             type="button"
