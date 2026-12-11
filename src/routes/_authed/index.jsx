@@ -78,6 +78,19 @@ function DocsHome() {
         navigate({ to: "/doc/$docId", params: { docId: created.id } });
     };
 
+    const handleImport = async ({ title, content }) => {
+        const plainText = content.replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim();
+        const created = await base44.entities.Document.create({
+            title,
+            content,
+            template: "imported",
+            word_count: countWords(plainText),
+            starred: false,
+            last_opened: new Date().toISOString()
+        });
+        navigate({ to: "/doc/$docId", params: { docId: created.id } });
+    };
+
     const handleRename = async (id, title) => {
         setDocs((prev) => prev.map((doc) => doc.id === id ? { ...doc, title } : doc));
         await base44.entities.Document.update(id, { title });
@@ -107,7 +120,8 @@ function DocsHome() {
                 onQueryChange={setQuery}
                 user={user}
                 onSignOut={() => logout()}
-                onNewDocument={() => handleCreate(TEMPLATES[0])} />
+                onNewDocument={() => handleCreate(TEMPLATES[0])}
+                onImport={handleImport} />
 
             <main className="mx-auto w-full max-w-[1120px] px-4 pb-24 sm:px-8">
                 <section className="pt-8">

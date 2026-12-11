@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { FilePlus2, HelpCircle, LogOut, Menu, Search, X } from "lucide-react";
+import { FilePlus2, HelpCircle, LogOut, Menu, Search, Upload, X } from "lucide-react";
 import {
     DropdownMenu,
     DropdownMenuContent,
@@ -12,9 +12,11 @@ import {
     "@/components/ui/dropdown-menu";
 import DocsLogo from "./DocsLogo";
 import LibraryHelp from "./LibraryHelp";
+import ImportDialog from "./ImportDialog";
 
-export default function DocsTopBar({ query, onQueryChange, user, onSignOut, onNewDocument }) {
+export default function DocsTopBar({ query, onQueryChange, user, onSignOut, onNewDocument, onImport }) {
     const [helpOpen, setHelpOpen] = useState(false);
+    const [importOpen, setImportOpen] = useState(false);
     const name = user?.full_name || user?.email || "";
     const initial = (name || "?").charAt(0).toUpperCase();
 
@@ -38,6 +40,13 @@ export default function DocsTopBar({ query, onQueryChange, user, onSignOut, onNe
 
                             <FilePlus2 className="h-4 w-4" />
                             New document
+                        </DropdownMenuItem>
+                        <DropdownMenuItem
+                            onSelect={() => setImportOpen(true)}
+                            className="gap-2 focus:bg-[#3c4043] focus:text-[#e3e3e3]">
+
+                            <Upload className="h-4 w-4" />
+                            Import document
                         </DropdownMenuItem>
                         <DropdownMenuItem
                             onSelect={() => setHelpOpen(true)}
@@ -129,6 +138,7 @@ export default function DocsTopBar({ query, onQueryChange, user, onSignOut, onNe
             </div>
 
             <LibraryHelp open={helpOpen} onOpenChange={setHelpOpen} />
+            <ImportDialog open={importOpen} onOpenChange={setImportOpen} onImport={onImport} />
         </header>);
 
 }
