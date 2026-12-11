@@ -1,10 +1,7 @@
-// API Reference: https://www.wix.com/velo/reference/api-overview/introduction
-// “Hello, World!” Example: https://learn-code.wix.com/en/article/hello-world
+/* global $w */
+// Wix static page ID: fog02
+import { applyWaveWeaverPageSeo } from 'public/waveweaverPageSeo';
 
-$w.onReady(function () {
-    // Write your JavaScript here
-
-    // To select an element by ID use: $w('#elementID')
-
-    // Click 'Preview' to run your code
+$w.onReady(() => {
+  void applyWaveWeaverPageSeo('fog02');
 });
