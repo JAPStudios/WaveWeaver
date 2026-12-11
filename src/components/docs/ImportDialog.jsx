@@ -343,7 +343,7 @@ export default function ImportDialog({ open, onOpenChange, onImport }) {
         </div>
 
         <p className="text-xs leading-relaxed text-[#9aa0a6]">
-          AO3, Wattpad and Wikisource EPUB/PDF exports can be imported. WEBTOON CBZ exports and non-DRM KindleUnpack HTML, EPUB or PDF output are also supported; DRM-protected books are not supported.
+          Google Docs DOCX/PDF and LibreOffice ODT exports can be imported. AO3, Wattpad and Wikisource EPUB/PDF exports can be imported. WEBTOON CBZ exports and non-DRM KindleUnpack HTML, EPUB or PDF output are supported; DRM-protected books are not supported. These are file imports, not direct account connections.
         </p>
         {error && <p role="alert" className="text-sm text-[#f28b82]">{error}</p>}
 
