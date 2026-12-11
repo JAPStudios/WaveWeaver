@@ -4,7 +4,9 @@ import { requireUser } from "@/lib/auth-middleware";
 
 const PdfInput = z.object({
   fileUrl: z.string().url().max(2048),
-  fileName: z.string().min(1).max(200),
+  fileName: z.string().min(1).max(200).refine((name) => name.toLowerCase().endsWith(".pdf"), {
+    message: "Only PDF files can be extracted."
+  }),
 });
 
 export const extractPdfText = createServerFn({ method: "POST" })
