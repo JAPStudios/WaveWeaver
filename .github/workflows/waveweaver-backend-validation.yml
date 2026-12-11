@@ -7,14 +7,15 @@ on:
       - waveweaver/**
       - repair/**
       - engineering/**
+      - fix/**
       - research/**
       - funding/**
   pull_request:
     paths:
       - "package.json"
-      - "package.json"
       - "package-lock.json"
       - "src/backend/**"
+      - "waveweaver.web.js"
       - "src/pages/**"
       - "src/components/**"
       - "src/routes/**"
