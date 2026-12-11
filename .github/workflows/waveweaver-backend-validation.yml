@@ -41,7 +41,7 @@ jobs:
         with:
           node-version: "20"
       - name: Install dependencies without Wix login hooks
-        run: npm install --ignore-scripts --no-audit --no-fund
+        run: npm install --omit=optional --ignore-scripts --no-audit --no-fund
       - name: Check backend and page JavaScript syntax
         run: |
           node --check waveweaver.web.js
