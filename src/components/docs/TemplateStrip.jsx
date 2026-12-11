@@ -14,7 +14,7 @@ function BlankPreview() {
 function TemplatePreview({ template }) {
     return (
         <div className="h-full bg-[#1e1f20] p-3">
-            <div className="mx-auto flex h-full w-full flex-col gap-2 rounded-sm bg-[#282a2c] p-3 hidden">
+            <div className="mx-auto flex h-full w-full flex-col gap-2 rounded-sm bg-[#282a2c] p-3">
                 <div className="h-2 w-2/3 rounded-full bg-[#8ab4f8]/80" />
                 {template.lines.map((width, i) =>
                     <div key={i} className="h-1 rounded-full bg-[#5f6368]" style={{ width: `${width}%` }} />
@@ -26,7 +26,7 @@ function TemplatePreview({ template }) {
 
 export default function TemplateStrip({ onCreate }) {
     return (
-        <div className="-mx-4 flex gap-4 overflow-x-auto px-4 pb-3 sm:mx-0 sm:px-0 hidden">
+        <div className="-mx-4 flex gap-4 overflow-x-auto px-4 pb-3 sm:mx-0 sm:px-0">
             {TEMPLATES.map((template) =>
                 <button
                     key={template.id}
