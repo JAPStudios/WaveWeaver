@@ -76,6 +76,12 @@ function DocumentPage() {
 
     useEffect(() => {
         let alive = true;
+        clearTimeout(timer.current);
+        pending.current = {};
+        contentLoaded.current = false;
+        if (editorRef.current) editorRef.current.innerHTML = "";
+        setDoc(null);
+        setMissing(false);
         setLoading(true);
         base44.entities.Document.get(docId)
             .then((found) => {
@@ -98,7 +104,7 @@ function DocumentPage() {
     }, [docId]);
 
     useEffect(() => {
-        if (doc && editorRef.current && !contentLoaded.current) {
+        if (doc && doc.id === docId && editorRef.current && !contentLoaded.current) {
             editorRef.current.innerHTML = doc.content || "";
             contentLoaded.current = true;
             setStats(computeStats());
@@ -120,6 +126,7 @@ function DocumentPage() {
         () => () => {
             clearTimeout(timer.current);
             const payload = pending.current;
+            pending.current = {};
             if (Object.keys(payload).length) {
                 base44.entities.Document.update(docId, payload).catch(() => { });
             }

@@ -71,18 +71,9 @@ export default function DocsList({ docs, emptyLabel, onOpen, onCreate, onRename,
                     {docs.map((doc) =>
                         <li key={doc.id} className="group/row">
                             <div
-                                role="button"
-                                tabIndex={0}
-                                onClick={() => onOpen(doc)}
-                                onKeyDown={(e) => {
-                                    if (e.key === "Enter" || e.key === " ") {
-                                        e.preventDefault();
-                                        onOpen(doc);
-                                    }
-                                }}
-                                className="grid cursor-pointer grid-cols-[minmax(0,1fr)_88px] items-center gap-2 rounded-lg px-3 py-2 outline-none transition hover:bg-[#1e1f20] focus-visible:bg-[#1e1f20] sm:grid-cols-[minmax(0,1fr)_150px_140px_88px]">
+                                className="grid grid-cols-[minmax(0,1fr)_88px] items-center gap-2 rounded-lg px-3 py-2 transition hover:bg-[#1e1f20] sm:grid-cols-[minmax(0,1fr)_150px_140px_88px]">
 
-                                <div className="flex min-w-0 items-center gap-3">
+                                <button type="button" onClick={() => onOpen(doc)} className="flex min-w-0 items-center gap-3 text-left">
                                     <span className="grid h-8 w-8 shrink-0 place-items-center rounded bg-[#282a2c]">
                                         <FileText className="h-4 w-4 text-[#8ab4f8]" />
                                     </span>
@@ -94,7 +85,7 @@ export default function DocsList({ docs, emptyLabel, onOpen, onCreate, onRename,
                                             {formatOpened(doc.last_opened)}
                                         </span>
                                     </span>
-                                </div>
+                                </button>
 
                                 <div className="hidden items-center gap-2 sm:flex">
                                     <span className="grid h-6 w-6 place-items-center rounded-full bg-[#5f6368] text-[10px] text-[#e3e3e3]">

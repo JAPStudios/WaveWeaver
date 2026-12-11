@@ -7,6 +7,7 @@ on:
       - waveweaver/**
       - repair/**
       - engineering/**
+      - fix/**
       - research/**
       - funding/**
   pull_request:
@@ -14,7 +15,16 @@ on:
       - "package.json"
       - "package-lock.json"
       - "src/backend/**"
+      - "waveweaver.web.js"
       - "src/pages/**"
+      - "src/components/**"
+      - "src/routes/**"
+      - "src/lib/**"
+      - "src/api/**"
+      - "vite.config.js"
+      - "tailwind.config.js"
+      - "postcss.config.js"
+      - "eslint.config.js"
       - ".github/workflows/waveweaver-backend-validation.yml"
 
 permissions:
@@ -23,18 +33,24 @@ permissions:
 jobs:
   validate:
     runs-on: ubuntu-latest
+    timeout-minutes: 28
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "22.19.0"
       - name: Install dependencies without Wix login hooks
-        run: npm install --ignore-scripts --no-audit --no-fund
+        # @wix/members is a Wix backend SDK with an optional React 18 peer; the Base44 UI uses React 19.
+        run: npm install --legacy-peer-deps --ignore-scripts --no-audit --no-fund
       - name: Check backend and page JavaScript syntax
         run: |
-          node --check src/backend/waveweaver.web.js
+          node --check waveweaver.web.js
           find src/pages -maxdepth 1 -type f -name '*.js' -print0 | xargs -0 -r -n 1 node --check
-      - name: Lint backend and page code
-        run: npx eslint src/backend/waveweaver.web.js src/pages
+      - name: Lint backend and Wix page code
+        run: npx eslint waveweaver.web.js src/pages
+      - name: Lint Base44 application routes and components
+        run: npx eslint src/routes src/components src/lib src/api
+      - name: Build the Base44 application
+        run: npm run build
