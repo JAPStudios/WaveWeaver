@@ -15,6 +15,14 @@ on:
       - "package-lock.json"
       - "src/backend/**"
       - "src/pages/**"
+      - "src/components/**"
+      - "src/routes/**"
+      - "src/lib/**"
+      - "src/api/**"
+      - "vite.config.js"
+      - "tailwind.config.js"
+      - "postcss.config.js"
+      - "eslint.config.js"
       - ".github/workflows/waveweaver-backend-validation.yml"
 
 permissions:
@@ -36,5 +44,9 @@ jobs:
         run: |
           node --check src/backend/waveweaver.web.js
           find src/pages -maxdepth 1 -type f -name '*.js' -print0 | xargs -0 -r -n 1 node --check
-      - name: Lint backend and page code
+      - name: Lint backend and Wix page code
         run: npx eslint src/backend/waveweaver.web.js src/pages
+      - name: Lint Base44 application routes and components
+        run: npx eslint src/routes src/components src/lib src/api
+      - name: Build the Base44 application
+        run: npm run build
