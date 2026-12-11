@@ -1,4 +1,6 @@
 import { useRef, useState } from "react";
+import { base44 } from "@/api/base44Client";
+import { extractPdfText } from "@/lib/server-fns";
 import { FileText, Upload } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -250,17 +252,27 @@ async function readImportedFile(file) {
   if (["mobi", "azw", "azw3", "kfx"].includes(extension)) {
     throw new Error("Kindle files must first be unpacked with KindleUnpack when they are non-DRM files, then imported as HTML or EPUB. DRM-protected files are not supported.");
   }
-  if (extension === "epub") return importEpub(file);
-  if (extension === "docx") return importDocx(file);
-  if (extension === "odt") return importOdt(file);
-  if (extension === "cbz") return importCbz(file);
-  if (["html", "htm"].includes(extension)) return sanitizeHtml(await file.text());
-  if (["md", "markdown"].includes(extension)) return markdownToHtml(await file.text());
-  if (extension === "txt") {
-    return (await file.text()).replace(/\r\n?/g, "\n").split(/\n{2,}/)
+  if (extension === "pdf") {
+    const { file_uri } = await base44.integrations.Core.UploadPrivateFile({ file });
+    const { signed_url } = await base44.integrations.Core.CreateFileSignedUrl({ file_uri, expires_in: 300 });
+    const extracted = await extractPdfText({ data: { fileUrl: signed_url, fileName: file.name } });
+    const text = extracted.content.replace(/\r\n?/g, "\n").trim();
+    const content = text.split(/\n{2,}/)
       .map((paragraph) => `<p>${escapeHtml(paragraph).replace(/\n/g, "<br />")}</p>`).join("");
+    return { title: extracted.title, content };
   }
-  throw new Error("Supported files: TXT, Markdown, HTML, EPUB, DOCX, ODT and CBZ.");
+  if (extension === "epub") return { content: await importEpub(file) };
+  if (extension === "docx") return { content: await importDocx(file) };
+  if (extension === "odt") return { content: await importOdt(file) };
+  if (extension === "cbz") return { content: await importCbz(file) };
+  if (["html", "htm"].includes(extension)) return { content: sanitizeHtml(await file.text()) };
+  if (["md", "markdown"].includes(extension)) return { content: markdownToHtml(await file.text()) };
+  if (extension === "txt") {
+    const content = (await file.text()).replace(/\r\n?/g, "\n").split(/\n{2,}/)
+      .map((paragraph) => `<p>${escapeHtml(paragraph).replace(/\n/g, "<br />")}</p>`).join("");
+    return { content };
+  }
+  throw new Error("Supported files: TXT, Markdown, HTML, EPUB, PDF, DOCX, ODT and CBZ.");
 }
 
 export default function ImportDialog({ open, onOpenChange, onImport }) {
@@ -280,10 +292,10 @@ export default function ImportDialog({ open, onOpenChange, onImport }) {
     setBusy(true);
     setError("");
     try {
-      const content = await readImportedFile(file);
-      if (!content.trim()) throw new Error("The selected file contains no readable document content.");
-      const title = file.name.replace(/\.[^.]+$/, "").replace(/[_-]+/g, " ").trim() || "Imported document";
-      await onImport({ title, content, source: "file" });
+      const imported = await readImportedFile(file);
+      if (!imported.content.trim()) throw new Error("The selected file contains no readable document content.");
+      const title = imported.title || file.name.replace(/\.[^.]+$/, "").replace(/[_-]+/g, " ").trim() || "Imported document";
+      await onImport({ title, content: imported.content, source: "file" });
       onOpenChange(false);
     } catch (cause) {
       setError(cause?.message || "The file could not be imported.");
@@ -305,7 +317,7 @@ export default function ImportDialog({ open, onOpenChange, onImport }) {
         <input
           ref={inputRef}
           type="file"
-          accept=".txt,.md,.markdown,.html,.htm,.epub,.docx,.odt,.cbz,.mobi,.azw,.azw3,.kfx"
+          accept=".txt,.md,.markdown,.html,.htm,.epub,.pdf,.docx,.odt,.cbz,.mobi,.azw,.azw3,.kfx"
           onChange={handleFile}
           className="hidden"
         />
@@ -318,7 +330,7 @@ export default function ImportDialog({ open, onOpenChange, onImport }) {
             {busy ? "Reading document…" : "Choose a document file"}
           </p>
           <p className="mt-1 text-xs leading-relaxed text-[#9aa0a6]">
-            TXT, Markdown, HTML, EPUB, DOCX, ODT and CBZ are supported. EPUB chapters, document text and comic pages are extracted into editable content.
+            TXT, Markdown, HTML, EPUB, PDF, DOCX, ODT and CBZ are supported. PDF text extraction uses private file storage and document-extraction credits.
           </p>
           <Button
             type="button"
@@ -331,7 +343,7 @@ export default function ImportDialog({ open, onOpenChange, onImport }) {
         </div>
 
         <p className="text-xs leading-relaxed text-[#9aa0a6]">
-          AO3, Wattpad and WEBTOON exports can be imported when saved as a supported file. KindleUnpack HTML or EPUB output can also be imported; DRM-protected books are not supported.
+          AO3, Wattpad and Wikisource EPUB/PDF exports can be imported. WEBTOON CBZ exports and non-DRM KindleUnpack HTML, EPUB or PDF output are also supported; DRM-protected books are not supported.
         </p>
         {error && <p role="alert" className="text-sm text-[#f28b82]">{error}</p>}
 
