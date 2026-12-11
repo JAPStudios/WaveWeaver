@@ -9,6 +9,7 @@ import { TEMPLATES } from "@/lib/templates";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/_authed/")({
+    ssr: false,
     head: () => ({
         meta: [
             { title: "WaveWeaver Docs" },
@@ -50,7 +51,7 @@ function DocsHome() {
         setLoading(true);
         setLoadError(false);
         try {
-            const page = await base44.entities.Document.list("-last_opened", 100);
+            const page = await base44.entities.Document.list({ sort: "-last_opened", limit: 100 });
             const items = Array.isArray(page) ? page : page?.items;
             if (!Array.isArray(items)) throw new Error("Unexpected document list response");
             setDocs(items);
