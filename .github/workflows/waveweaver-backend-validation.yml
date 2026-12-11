@@ -41,7 +41,8 @@ jobs:
         with:
           node-version: "20"
       - name: Install dependencies without Wix login hooks
-        run: npm install --omit=optional --ignore-scripts --no-audit --no-fund
+        # @wix/members is a Wix backend SDK with an optional React 18 peer; the Base44 UI uses React 19.
+        run: npm install --legacy-peer-deps --ignore-scripts --no-audit --no-fund
       - name: Check backend and page JavaScript syntax
         run: |
           node --check waveweaver.web.js
