@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
@@ -44,16 +44,26 @@ function DocsHome() {
     const [filter, setFilter] = useState("all");
     const [docs, setDocs] = useState([]);
     const [loading, setLoading] = useState(true);
+    const [loadError, setLoadError] = useState(false);
 
-    const load = async () => {
-        const page = await base44.entities.Document.list("-last_opened", 100);
-        setDocs(page.items ?? page);
-        setLoading(false);
-    };
+    const load = useCallback(async () => {
+        setLoading(true);
+        setLoadError(false);
+        try {
+            const page = await base44.entities.Document.list("-last_opened", 100);
+            const items = Array.isArray(page) ? page : page?.items;
+            if (!Array.isArray(items)) throw new Error("Unexpected document list response");
+            setDocs(items);
+        } catch {
+            setLoadError(true);
+        } finally {
+            setLoading(false);
+        }
+    }, []);
 
     useEffect(() => {
         load();
-    }, []);
+    }, [load]);
 
     const handleCreate = async (template = TEMPLATES[0]) => {
         const created = await base44.entities.Document.create({
@@ -120,11 +130,18 @@ function DocsHome() {
                     </div>
 
                     {loading ?
-                        <div className="mt-4 space-y-2">
+                        <div className="mt-4 space-y-2" aria-label="Loading documents">
                             {[0, 1, 2, 3].map((i) =>
                                 <div key={i} className="h-12 animate-pulse rounded-lg bg-[#1e1f20]" />
                             )}
                         </div> :
+                        loadError ?
+                            <div role="alert" className="mt-4 rounded-lg border border-[#3c4043] px-5 py-8 text-center">
+                                <p className="text-sm text-[#e3e3e3]">Documents could not be loaded.</p>
+                                <button type="button" onClick={load} className="mt-4 rounded-full bg-[#8ab4f8] px-4 py-2 text-sm font-medium text-[#062e6f] hover:bg-[#a8c7fa]">
+                                    Try again
+                                </button>
+                            </div> :
 
                         <DocsList
                             docs={visible}
