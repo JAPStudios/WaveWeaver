@@ -28,7 +28,7 @@ The WaveWeaver importer accepts TXT, Markdown, HTML, EPUB, PDF, DOCX, ODT and CB
 Only `JAPStudios/WaveWeaver` is a project repository to which this workflow commits. The external upstream repositories remain unchanged.
 
 
-## Upstream snapshot checked 2026-12-11
+## Upstream snapshot checked 2026-12-15
 
 The following upstream heads were fetched for this review. They are reference repositories, not writable destinations for this account.
 
@@ -38,8 +38,8 @@ The following upstream heads were fetched for this review. They are reference re
 | `TheOnlyWayUp/WattpadDownloader` | `master` | `697590c1ce675d851686fc085663cd156050ca23` | Pull allowed; push not allowed. No repository-root LICENSE file was present in the fetched tree, so its code is not reused. |
 | `Zehina/Webtoon-Downloader` | `master` | `3296ec9320d3e97cb6d3694ea816ef3c36f1bf8e` | Pull allowed; push not allowed. MIT license. |
 | `LibreOffice/online` | `master` | `d0edfeabbdc969a9a66cf90976a63c2f4403a6d3` | Pull allowed; push not allowed. MPL-2.0. GitHub identifies this as a read-only mirror; upstream contributions go through LibreOffice Gerrit. |
-| `otwcode/otwarchive` | `master` | `ee77ab8afd772674082ef82bcd3b991377c13971` | Pull allowed; push not allowed. GPL-2.0-or-later. Its README says the Archive has no API. |
-| `wikimedia/mediawiki-extensions-Wikisource` | `master` | `44f713169f604048012e91655e67694c1046b440` | Pull allowed; push not allowed. GPL-2.0; GitHub is a mirror and upstream contributions use Wikimedia Gerrit. |
+| `otwcode/otwarchive` | `master` | `80edd6c807183c2094da337fc710f1e04514fff1` | Pull allowed; push not allowed. GPL-2.0-or-later. Its README says the Archive has no API. |
+| `wikimedia/mediawiki-extensions-Wikisource` | `master` | `a5d814c0d37c4d551d446470e468c29d8f0d260e` | Pull allowed; push not allowed. GPL-2.0; GitHub is a mirror and upstream contributions use Wikimedia Gerrit. |
 
 ### Wattpad developer resources
 
