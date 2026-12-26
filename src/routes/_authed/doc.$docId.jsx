@@ -237,7 +237,7 @@ function DocumentPage() {
             for (const attribute of [...element.attributes]) {
                 const name = attribute.name.toLowerCase();
                 if (name.startsWith("on")) element.removeAttribute(attribute.name);
-                else if (["href", "src", "xlink:href"].includes(name) && /^\\s*javascript:/i.test(attribute.value)) {
+                else if (["href", "src", "xlink:href"].includes(name) && /^javascript:/i.test(attribute.value.trim())) {
                     element.removeAttribute(attribute.name);
                 }
             }
