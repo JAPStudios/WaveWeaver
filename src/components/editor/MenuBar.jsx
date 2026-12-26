@@ -51,6 +51,9 @@ export default function MenuBar({ api, showRuler }) {
                 <Item onSelect={api.downloadTxt} shortcut=".txt">
                     Download as plain text
                 </Item>
+                <Item onSelect={api.downloadHtml} shortcut=".html">
+                    Download as HTML
+                </Item>
                 <DropdownMenuSeparator className="bg-[#3c4043]" />
                 <Item onSelect={() => api.setDialog("delete")} danger>
                     Delete document

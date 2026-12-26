@@ -219,14 +219,63 @@ function DocumentPage() {
     };
 
     const downloadTxt = () => {
-        const text = `${title || "Untitled document"}\n\n${editorRef.current?.innerText || ""}`;
+        const text = (title || "Untitled document") + "\n\n" + (editorRef.current?.innerText || "");
         const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
         const url = URL.createObjectURL(blob);
         const link = document.createElement("a");
         link.href = url;
-        link.download = `${(title || "document").replace(/[\\/:*?"<>|]/g, "-")}.txt`;
+        link.download = (title || "document").replace(/[\\/:*?"<>|]/g, "-") + ".txt";
         link.click();
-        URL.revokeObjectURL(url);
+        window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    };
+
+    const downloadHtml = () => {
+        const documentTitle = title || "Untitled document";
+        const parsed = new DOMParser().parseFromString(editorRef.current?.innerHTML || "", "text/html");
+        parsed.querySelectorAll("script, iframe, object, embed, form, svg, math").forEach((node) => node.remove());
+        for (const element of parsed.body.querySelectorAll("*")) {
+            for (const attribute of [...element.attributes]) {
+                const name = attribute.name.toLowerCase();
+                if (name.startsWith("on")) element.removeAttribute(attribute.name);
+                else if (["href", "src", "xlink:href"].includes(name) && /^\\s*javascript:/i.test(attribute.value)) {
+                    element.removeAttribute(attribute.name);
+                }
+            }
+        }
+        const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (character) => ({
+            "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+        })[character]);
+        const html = [
+            "<!doctype html>",
+            '<html lang="en">',
+            "<head>",
+            '<meta charset="utf-8">',
+            '<meta name="viewport" content="width=device-width, initial-scale=1">',
+            "<title>" + escapeHtml(documentTitle) + "</title>",
+            "<style>",
+            "body{margin:0;padding:40px 20px;background:#fff;color:#222;font:16px/1.65 Georgia,serif}",
+            "main{max-width:760px;margin:0 auto}",
+            "h1{font-size:1.8rem;line-height:1.25;margin:0 0 2rem}",
+            "img{max-width:100%;height:auto}",
+            "table{border-collapse:collapse;max-width:100%}",
+            "td,th{border:1px solid #999;padding:.35rem .55rem}",
+            "</style>",
+            "</head>",
+            "<body>",
+            "<main>",
+            "<h1>" + escapeHtml(documentTitle) + "</h1>",
+            parsed.body.innerHTML,
+            "</main>",
+            "</body>",
+            "</html>",
+        ].join("\n");
+        const blob = new Blob([html], { type: "text/html;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = documentTitle.replace(/[\\/:*?"<>|]/g, "-") + ".html";
+        link.click();
+        window.setTimeout(() => URL.revokeObjectURL(url), 1000);
     };
 
     const deleteDocument = async () => {
@@ -247,6 +296,7 @@ function DocumentPage() {
         newDocument,
         duplicateDocument,
         downloadTxt,
+        downloadHtml,
         toggleFullscreen,
         toggleRuler: () => setShowRuler((value) => !value),
     };
