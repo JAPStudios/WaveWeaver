@@ -249,8 +249,8 @@ async function readImportedFile(file) {
   if (file.size > 10 * 1024 * 1024) {
     throw new Error("The selected file exceeds the 10 MB import limit.");
   }
-  if (["mobi", "azw", "azw3", "kfx"].includes(extension)) {
-    throw new Error("Kindle files must first be unpacked with KindleUnpack when they are non-DRM files, then imported as HTML or EPUB. DRM-protected files are not supported.");
+  if (["mobi", "azw", "azw3"].includes(extension)) {
+    throw new Error("Kindle MOBI/AZW/AZW3 files must first be unpacked with KindleUnpack if they are non-DRM files, then imported as HTML or EPUB. KFX and DRM-protected files are not supported by this import path.");
   }
   if (extension === "pdf") {
     const { file_uri } = await base44.integrations.Core.UploadPrivateFile({ file });
@@ -317,7 +317,7 @@ export default function ImportDialog({ open, onOpenChange, onImport }) {
         <input
           ref={inputRef}
           type="file"
-          accept=".txt,.md,.markdown,.html,.htm,.epub,.pdf,.docx,.odt,.cbz,.mobi,.azw,.azw3,.kfx"
+          accept=".txt,.md,.markdown,.html,.htm,.epub,.pdf,.docx,.odt,.cbz,.mobi,.azw,.azw3"
           onChange={handleFile}
           className="hidden"
         />
@@ -343,7 +343,7 @@ export default function ImportDialog({ open, onOpenChange, onImport }) {
         </div>
 
         <p className="text-xs leading-relaxed text-[#9aa0a6]">
-          Google Docs DOCX/PDF and LibreOffice ODT exports can be imported. AO3, Wattpad and Wikisource EPUB/PDF exports can be imported. WEBTOON CBZ exports and non-DRM KindleUnpack HTML, EPUB or PDF output are supported; DRM-protected books are not supported. These are file imports, not direct account connections.
+          Google Docs DOCX/PDF and LibreOffice ODT files can be imported. AO3, Wattpad and Wikisource content can be imported when supplied as EPUB/PDF files. CBZ archives of comic pages can be imported. Non-DRM Kindle MOBI/AZW/AZW3 files can be converted with KindleUnpack to HTML, EPUB or PDF before import. These are file imports, not direct account connections; import only content with appropriate rights or permission.
         </p>
         {error && <p role="alert" className="text-sm text-[#f28b82]">{error}</p>}
 
