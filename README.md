@@ -233,3 +233,7 @@ Here is an example `permissions.json` file for a site with a backend file called
   }
 }
 ```
+
+## WaveWeaver Docs import and export
+
+The document library imports author-supplied TXT, Markdown, HTML, EPUB, PDF, DOCX, ODT and CBZ files. Kindle MOBI/AZW/AZW3/KFX files require a non-DRM KindleUnpack conversion before import. The editor exports plain text and standalone HTML, and supports browser printing for print/PDF workflows. These are file-based transfers; they do not create direct sign-in connections to Google Docs, Wattpad, WEBTOON, AO3 or Kindle.
