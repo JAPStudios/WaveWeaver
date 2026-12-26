@@ -1,4 +1,3 @@
-/* global $w */
 // Wix static page ID: kiw8q
 import { applyWaveWeaverPageSeo } from 'public/waveweaverPageSeo';
 
