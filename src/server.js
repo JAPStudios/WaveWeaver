@@ -12,4 +12,4 @@ const handler = createStartHandler((ctx) => {
   return defaultStreamHandler(ctx);
 });
 
-export default { fetch: handler }
+export default { fetch: handler };

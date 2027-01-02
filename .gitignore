@@ -1,9 +1,3 @@
-# dependencies
-node_modules/
-.vscode/
-.idea/
-.wix/
-jsconfig.json
 # env
 .env
 .env.*

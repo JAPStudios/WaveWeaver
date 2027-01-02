@@ -1,6 +1,7 @@
+/* global $w */
 // Wix static page ID: kpdt5
-import { applyWaveWeaverPageSeo } from 'public/waveweaverPageSeo';
+import { applyWaveWeaverPageSeo } from "public/waveweaverPageSeo";
 
 $w.onReady(() => {
-  void applyWaveWeaverPageSeo('kpdt5');
+  void applyWaveWeaverPageSeo("kpdt5");
 });
