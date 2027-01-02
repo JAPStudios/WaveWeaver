@@ -1,0 +1,111 @@
+{
+  "name": "Document",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "default": "Untitled document",
+      "description": "Document name shown in the library and editor"
+    },
+    "content": {
+      "type": "string",
+      "default": "",
+      "description": "Rich text HTML of the document body"
+    },
+    "template": {
+      "type": "string",
+      "description": "Template the document was started from"
+    },
+    "word_count": {
+      "type": "number",
+      "default": 0
+    },
+    "starred": {
+      "type": "boolean",
+      "default": false
+    },
+    "last_opened": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "description": {
+      "type": "string",
+      "default": "",
+      "description": "Short summary of the story"
+    },
+    "language": {
+      "type": "string",
+      "default": "English"
+    },
+    "story_type": {
+      "type": "string"
+    },
+    "tags": {
+      "type": "string",
+      "description": "Comma separated story tags"
+    },
+    "copyright": {
+      "type": "string",
+      "default": "All Rights Reserved"
+    },
+    "mature": {
+      "type": "boolean",
+      "default": false
+    },
+    "completed": {
+      "type": "boolean",
+      "default": false
+    },
+    "published": {
+      "type": "boolean",
+      "default": false,
+      "description": "Published stories appear on the WaveWeaver home page for everyone to read"
+    },
+    "author_name": {
+      "type": "string",
+      "description": "Display name of the author shown on the home page and reader"
+    },
+    "cover_url": {
+      "type": "string"
+    },
+    "parts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      }
+    }
+  },
+  "required": [
+    "title"
+  ],
+  "rls": {
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "read": {
+      "$or": [
+        {
+          "data.published": true
+        },
+        {
+          "created_by_id": "{{user.id}}"
+        }
+      ]
+    },
+    "update": {
+      "created_by_id": "{{user.id}}"
+    },
+    "delete": {
+      "created_by_id": "{{user.id}}"
+    }
+  }
+}

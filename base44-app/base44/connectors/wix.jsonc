@@ -1,0 +1,8 @@
+{
+  "type": "wix",
+  "scopes": [
+    "offline_access",
+    "SCOPE.DC-RICOS.READ-SITE-CONTEXT",
+    "SCOPE.EDITOR.MANAGE_CUSTOM_EMBEDS"
+  ]
+}
