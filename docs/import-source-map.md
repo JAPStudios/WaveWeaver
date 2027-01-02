@@ -2,13 +2,26 @@
 
 Review date: 2027-01-02
 
-## Current implementation
+## One product, multiple source locations
 
-WaveWeaver's Base44 web application contains an author-selected file importer in `src/components/docs/ImportDialog.jsx`. It accepts TXT, Markdown, HTML, EPUB, PDF, DOCX, ODT and CBZ files, with a 10 MB per-file limit. PDF extraction uses private file storage and the Base44 document-extraction integration. The importer sanitizes imported HTML before placing the document in the writing library.
+WaveWeaver is the product. The following records describe where its code is currently stored and which synchronization relationships are evidenced; they do not describe separate WaveWeaver products.
 
-The importer does not log in to third-party writing accounts, scrape works, or fetch paid/private content. Authors supply files they are authorized to export or use.
+| Source | Verified state | Synchronization status |
+| --- | --- | --- |
+| GitHub: `JAPStudios/WaveWeaver` | One repository on `main`. Its root README is titled “Git Integration & Wix CLI” and says the connected Wix site tracks the repository's default branch. The same repository currently contains Kotlin/Android source under `src/main`, root Gradle configuration, Firebase configuration and `docs/import-source-map.md`. | This is the repository identified by the README as connected to Wix. The README describes default-branch-to-site publishing; it does not by itself verify the current live site's rendered state. |
+| Wix: `https://japbstudios.wixsite.com/waveweaver` | The account resolves this exact WaveWeaver site as published, with Velo enabled and Editor type “Editor”. Its site ID is `1c4aeaab-9a68-44ed-b6db-98e5a126a6ff`. | The GitHub README says this site's connected repository tracks the default branch. The site's existence and published status are verified; a fresh visual comparison of the live site against repository files has not been completed. |
+| Base44: WaveWeaver app | App ID `6b0bd16169b68160526bdc36`. Its source tree uses TanStack Start with React 19 and JavaScript. The Base44 app inventory reports `git_remote_source: "s3"`. | The Base44-managed source is stored in Base44's S3-backed source storage; the app inventory does not show a GitHub remote for it. It is not currently verified as synchronized with the GitHub repository. |
+| Base44 URL variants | The supplied URLs are `waveweaver-link.base44.app`, `waveweaver-0251bb16.base44.app` and `waveweaver.base44.app`. | The authenticated Base44 app inventory returned one app named WaveWeaver, not three separate WaveWeaver app records. The URL variants have not been mapped to distinct app IDs. |
 
-The current GitHub `main` repository is an Android/Gradle application (Kotlin, Firebase and Android UI files). The Base44 web application is a separate TanStack Start application. The Wix WaveWeaver site is a Classic Editor site with Velo enabled. These are separate implementations; this document does not claim that their source trees are automatically synchronized.
+The term “TanStack Start” identifies the framework in the Base44 source tree. It does not mean that WaveWeaver is a separate product or that the GitHub repository is separate. The GitHub repository and Base44 source tree are distinct source-storage locations whose synchronization must be configured or performed; the available account data does not show an active direct GitHub remote for the Base44 app.
+
+The GitHub repository's root `settings.gradle.kts` includes `:app`, while the current recursive GitHub tree does not show an `app/` directory. The repository also contains Android source under `src/main`. This is a repository/build-structure issue to resolve before claiming that its Android Gradle project builds. The Wix Git Integration README remains in the same repository and identifies the connected Wix publishing relationship.
+
+## Current Base44 document importer
+
+The Base44 WaveWeaver source contains an author-selected file importer in `src/components/docs/ImportDialog.jsx`. It accepts TXT, Markdown, HTML, EPUB, PDF, DOCX, ODT and CBZ files, with a 10 MB per-file limit. PDF extraction uses private file storage and the Base44 document-extraction integration. Imported HTML is sanitized before placement in the writing library.
+
+The importer does not log in to third-party writing accounts, scrape works or fetch paid/private content. Authors supply files they are authorized to export or use.
 
 ## Import workflow
 
@@ -29,7 +42,7 @@ The listed upstream repositories were fetched for inspection. The connected GitH
 
 | Upstream | Default branch | License/status observed on 2027-01-02 | WaveWeaver use |
 | --- | --- | --- | --- |
-| `kevinhendricks/KindleUnpack` | `master` | GPL-3.0; pull permitted, push unavailable | Use only as a separate tool for non-DRM files. No source code copied into WaveWeaver. |
+| `kevinhendricks/KindleUnpack` | `master` | GPL-3.0; pull permitted, push unavailable | Use as a tool for non-DRM files. No source code copied into WaveWeaver. |
 | `TheOnlyWayUp/WattpadDownloader` | `master` | GitHub reports no declared license; pull permitted, push unavailable. Repository description advertises downloading paid stories. | Do not copy or integrate its downloader. Use author-authorized exports supplied by the author. |
 | `Zehina/Webtoon-Downloader` | `master` | MIT; pull permitted, push unavailable | Its output format is compatible with the CBZ importer. No downloader code copied into WaveWeaver. |
 | `LibreOffice/online` | `master` | GitHub API reports NOASSERTION; repository COPYING was previously reviewed as MPL-2.0. The repository describes itself as a read-only mirror; push unavailable. | Use interoperable ODT, DOCX and PDF formats, not the LibreOffice application code. |
@@ -47,5 +60,5 @@ The supplied `developer.wattpad.com` address and `https://www.wattpad.com/develo
 - Import only works and files the submitting author is authorized to use.
 - Do not bypass DRM, paid access, login controls or platform restrictions.
 - Do not copy third-party application code into WaveWeaver merely because its repository is public.
-- Preserve each upstream project's licence and attribution requirements if a future, separately reviewed component is reused.
+- Preserve each upstream project's licence and attribution requirements if a future component is reused.
 - Commit project changes only to `JAPStudios/WaveWeaver`; do not attempt to push to external upstreams where the account has no push permission.
