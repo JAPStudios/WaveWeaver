@@ -49,3 +49,10 @@ The supplied `developer.wattpad.com` address and `https://www.wattpad.com/develo
 - Do not copy third-party application code into WaveWeaver merely because its repository is public.
 - Preserve each upstream project's licence and attribution requirements if a future, separately reviewed component is reused.
 - Commit project changes only to `JAPStudios/WaveWeaver`; do not attempt to push to external upstreams where the account has no push permission.
+## Repository source snapshot (2027-01-02)
+
+174 saved source files from this Base44 WaveWeaver app were copied into `base44-app/` within the existing `JAPStudios/WaveWeaver` GitHub repository. The import was committed as `0f4bbe4bac27b69a2b519dc0105283957c58cf1d` and merged through pull request #47. The snapshot excludes `.wrangler/` runtime state and SQLite files, plus `src/routeTree.gen.ts`, which is generated and must not be committed. The import did not create another repository or another WaveWeaver product.
+
+This is a one-time source snapshot, not an active bidirectional Git mirror: the Base44 app's GitHub connection still reports `connected: false`. Base44's existing-app linking endpoint is limited to apps created with the Base44 CLI; this app was created through a browser session. The ordinary connect endpoint would create a new repository, so it was not used. The imported source remains in `base44-app/` to avoid overwriting the existing repository root or its Wix-linked paths.
+
+The GitHub repository's root README states that its connected Wix site tracks the repository's default branch. The source snapshot was merged into `main`, but no Wix editor page or Velo source file was edited directly. The Wix site context remained published with its existing site ID and URL; a fresh visual comparison of the live site was not performed.
