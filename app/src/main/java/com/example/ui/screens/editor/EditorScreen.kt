@@ -51,6 +51,7 @@ import androidx.compose.material.icons.automirrored.rounded.Undo
 import androidx.compose.material.icons.outlined.StarOutline
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.CloudDone
+import androidx.compose.material.icons.rounded.CloudOff
 import androidx.compose.material.icons.rounded.CloudUpload
 import androidx.compose.material.icons.rounded.ContentCopy
 import androidx.compose.material.icons.rounded.Delete
@@ -121,6 +122,7 @@ import com.example.ui.theme.SurfaceElevated
 import com.example.ui.theme.TextMuted
 import com.example.ui.theme.TextPrimary
 import com.example.ui.theme.TextSecondary
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.launch
 
 private val TEXT_COLORS = listOf(
@@ -164,7 +166,7 @@ fun EditorScreen(
     // Flush pending edits when leaving screen
     DisposableEffect(Unit) {
         onDispose {
-            scope.launch { viewModel.flushNow() }
+            scope.launch(NonCancellable) { viewModel.flushNow() }
         }
     }
 
@@ -378,14 +380,29 @@ fun EditorScreen(
                             .weight(1f)
                             .testTag("editor_title_input")
                     )
-                    Icon(
-                        imageVector = if (state.status == SaveStatus.SAVING) Icons.Rounded.CloudUpload else Icons.Rounded.CloudDone,
-                        contentDescription = if (state.status == SaveStatus.SAVING) stringResource(R.string.editor_status_saving) else stringResource(R.string.editor_status_saved),
-                        tint = if (state.status == SaveStatus.SAVING) DocsBlue else TextMuted,
-                        modifier = Modifier
-                            .padding(horizontal = 4.dp)
-                            .size(18.dp)
-                    )
+                    IconButton(
+                        onClick = { if (state.status == SaveStatus.ERROR) viewModel.retrySave() },
+                        modifier = Modifier.testTag("editor_save_status_button")
+                    ) {
+                        Icon(
+                            imageVector = when (state.status) {
+                                SaveStatus.SAVING -> Icons.Rounded.CloudUpload
+                                SaveStatus.ERROR -> Icons.Rounded.CloudOff
+                                SaveStatus.SAVED -> Icons.Rounded.CloudDone
+                            },
+                            contentDescription = when (state.status) {
+                                SaveStatus.SAVING -> stringResource(R.string.editor_status_saving)
+                                SaveStatus.ERROR -> "Save failed, tap to retry"
+                                SaveStatus.SAVED -> stringResource(R.string.editor_status_saved)
+                            },
+                            tint = when (state.status) {
+                                SaveStatus.SAVING -> DocsBlue
+                                SaveStatus.ERROR -> DestructiveRed
+                                SaveStatus.SAVED -> TextMuted
+                            },
+                            modifier = Modifier.size(18.dp)
+                        )
+                    }
                     IconButton(
                         onClick = viewModel::toggleStar,
                         modifier = Modifier.testTag("editor_star_button")
@@ -630,6 +647,29 @@ fun EditorScreen(
         }
         HorizontalDivider(color = DividerSubtle)
 
+        if (!state.errorMessage.isNullOrBlank() && !state.missing) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(DestructiveRed.copy(alpha = 0.14f))
+                    .padding(horizontal = 16.dp, vertical = 6.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween
+            ) {
+                Text(
+                    text = state.errorMessage ?: "",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = DestructiveRed,
+                    modifier = Modifier.weight(1f)
+                )
+                if (state.status == SaveStatus.ERROR) {
+                    TextButton(onClick = viewModel::retrySave) {
+                        Text("Retry", color = DocsBlue, style = MaterialTheme.typography.labelMedium)
+                    }
+                }
+            }
+        }
+
         // Body
         when {
             state.loading -> {
@@ -647,7 +687,11 @@ fun EditorScreen(
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.Center
                 ) {
-                    Text("This document isn’t available", style = MaterialTheme.typography.titleMedium, color = TextPrimary)
+                    Text(
+                        text = state.errorMessage ?: "This document isn’t available",
+                        style = MaterialTheme.typography.titleMedium,
+                        color = TextPrimary
+                    )
                     Spacer(Modifier.height(12.dp))
                     Button(
                         onClick = onBack,

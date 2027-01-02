@@ -3,8 +3,8 @@ package com.example.ui.screens.editor
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
-import com.example.data.DocumentEntity
 import com.example.data.DocumentRepository
+import com.example.data.StoryDocument
 import com.example.data.TextUtils
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -14,7 +14,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
-enum class SaveStatus { SAVED, SAVING }
+enum class SaveStatus { SAVED, SAVING, ERROR }
 
 data class EditorUiState(
     val docId: String = "",
@@ -27,6 +27,7 @@ data class EditorUiState(
     val charCount: Int = 0,
     val paragraphCount: Int = 0,
     val status: SaveStatus = SaveStatus.SAVED,
+    val errorMessage: String? = null,
     val loading: Boolean = true,
     val missing: Boolean = false
 )
@@ -40,37 +41,50 @@ class EditorViewModel(
     val uiState: StateFlow<EditorUiState> = _uiState.asStateFlow()
 
     private var saveJob: Job? = null
-    private var loadedEntity: DocumentEntity? = null
+    private var loadedEntity: StoryDocument? = null
+    private var dirty: Boolean = false
 
     init {
         viewModelScope.launch {
-            val found = repository.getDocument(docId)
-            if (found == null) {
-                _uiState.update { it.copy(loading = false, missing = true) }
-            } else {
-                loadedEntity = found
-                val plain = TextUtils.stripHtml(found.content)
-                _uiState.value = EditorUiState(
-                    docId = found.id,
-                    title = found.title.ifBlank { "Untitled document" },
-                    initialHtml = found.content,
-                    currentHtml = found.content,
-                    currentPlainText = plain,
-                    starred = found.starred,
-                    wordCount = TextUtils.countWords(plain),
-                    charCount = TextUtils.countCharacters(plain),
-                    paragraphCount = TextUtils.countParagraphs(plain),
-                    status = SaveStatus.SAVED,
-                    loading = false,
-                    missing = false
-                )
-                repository.touchLastOpened(docId)
-            }
+            repository.getDocument(docId)
+                .onSuccess { found ->
+                    if (found == null) {
+                        _uiState.update { it.copy(loading = false, missing = true) }
+                    } else {
+                        loadedEntity = found
+                        val plain = TextUtils.stripHtml(found.content)
+                        _uiState.value = EditorUiState(
+                            docId = found.id,
+                            title = found.title.ifBlank { "Untitled document" },
+                            initialHtml = found.content,
+                            currentHtml = found.content,
+                            currentPlainText = plain,
+                            starred = found.starred,
+                            wordCount = TextUtils.countWords(plain),
+                            charCount = TextUtils.countCharacters(plain),
+                            paragraphCount = TextUtils.countParagraphs(plain),
+                            status = SaveStatus.SAVED,
+                            loading = false,
+                            missing = false
+                        )
+                        repository.touchLastOpened(docId)
+                    }
+                }
+                .onFailure { err ->
+                    _uiState.update {
+                        it.copy(
+                            loading = false,
+                            missing = true,
+                            errorMessage = err.localizedMessage ?: "Could not load document."
+                        )
+                    }
+                }
         }
     }
 
     fun onTitleChanged(newTitle: String) {
-        _uiState.update { it.copy(title = newTitle, status = SaveStatus.SAVING) }
+        dirty = true
+        _uiState.update { it.copy(title = newTitle, status = SaveStatus.SAVING, errorMessage = null) }
         scheduleSave()
     }
 
@@ -78,6 +92,7 @@ class EditorViewModel(
         val words = TextUtils.countWords(plainText)
         val chars = TextUtils.countCharacters(plainText)
         val paragraphs = TextUtils.countParagraphs(plainText)
+        dirty = true
         _uiState.update {
             it.copy(
                 currentHtml = html,
@@ -85,7 +100,8 @@ class EditorViewModel(
                 wordCount = words,
                 charCount = chars,
                 paragraphCount = paragraphs,
-                status = SaveStatus.SAVING
+                status = SaveStatus.SAVING,
+                errorMessage = null
             )
         }
         scheduleSave()
@@ -94,32 +110,60 @@ class EditorViewModel(
     private fun scheduleSave() {
         saveJob?.cancel()
         saveJob = viewModelScope.launch {
-            delay(700L)
+            delay(900L)
             flushNow()
         }
     }
 
-    suspend fun flushNow() {
+    fun retrySave() {
+        viewModelScope.launch {
+            flushNow(force = true)
+        }
+    }
+
+    suspend fun flushNow(force: Boolean = false) {
         val s = _uiState.value
         if (s.loading || s.missing) return
-        repository.rename(s.docId, s.title.ifBlank { "Untitled document" })
-        repository.saveContent(s.docId, s.currentHtml, s.wordCount)
-        _uiState.update { it.copy(status = SaveStatus.SAVED) }
+        if (!dirty && !force) return
+        _uiState.update { it.copy(status = SaveStatus.SAVING, errorMessage = null) }
+        repository.saveContent(
+            id = s.docId,
+            title = s.title.ifBlank { "Untitled document" },
+            content = s.currentHtml,
+            wordCount = s.wordCount
+        ).onSuccess {
+            dirty = false
+            _uiState.update { it.copy(status = SaveStatus.SAVED, errorMessage = null) }
+        }.onFailure { err ->
+            _uiState.update {
+                it.copy(
+                    status = SaveStatus.ERROR,
+                    errorMessage = err.localizedMessage ?: "Cloud save failed. Tap cloud icon to retry."
+                )
+            }
+        }
     }
 
     fun toggleStar() {
         val next = !_uiState.value.starred
         _uiState.update { it.copy(starred = next) }
         viewModelScope.launch {
-            repository.setStarred(docId, next)
+            repository.setStarred(docId, next).onFailure { err ->
+                _uiState.update {
+                    it.copy(starred = !next, errorMessage = err.localizedMessage ?: "Could not update star.")
+                }
+            }
         }
     }
 
     fun createNewDocument(onCreated: (String) -> Unit) {
         viewModelScope.launch {
             flushNow()
-            val created = repository.createDocument("Untitled document", "", "blank")
-            onCreated(created.id)
+            repository.createDocument("Untitled document", "", "blank")
+                .onSuccess { created -> onCreated(created.id) }
+                .onFailure { err ->
+                    _uiState.update { it.copy(errorMessage = err.localizedMessage ?: "Could not create document.") }
+                }
         }
     }
 
@@ -127,19 +171,26 @@ class EditorViewModel(
         viewModelScope.launch {
             flushNow()
             val current = _uiState.value
-            val base = (loadedEntity ?: repository.getDocument(docId)) ?: return@launch
-            val copy = repository.duplicateDocument(
+            val base = loadedEntity ?: repository.getDocument(docId).getOrNull() ?: return@launch
+            repository.duplicateDocument(
                 base.copy(title = current.title, content = current.currentHtml, wordCount = current.wordCount)
-            )
-            onCreated(copy.id)
+            ).onSuccess { copy ->
+                onCreated(copy.id)
+            }.onFailure { err ->
+                _uiState.update { it.copy(errorMessage = err.localizedMessage ?: "Could not duplicate document.") }
+            }
         }
     }
 
     fun deleteDocument(onDeleted: () -> Unit) {
         saveJob?.cancel()
+        dirty = false
         viewModelScope.launch {
             repository.delete(docId)
-            onDeleted()
+                .onSuccess { onDeleted() }
+                .onFailure { err ->
+                    _uiState.update { it.copy(errorMessage = err.localizedMessage ?: "Could not delete document.") }
+                }
         }
     }
 

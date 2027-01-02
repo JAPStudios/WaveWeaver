@@ -1,0 +1,112 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isOwner(data) {
+      return isSignedIn() && data.userId == request.auth.uid;
+    }
+
+    function isValidParts(parts) {
+      return parts is list &&
+        parts.size() <= 100 &&
+        (parts.size() == 0 || (parts[0] is map && parts[0].keys().hasOnly(['title', 'updatedAt'])));
+    }
+
+    function isValidCoverUrl(url) {
+      return url is string &&
+        url.size() <= 1000 &&
+        (url == '' || url.matches('^https://.*'));
+    }
+
+    function isValidStory(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+        data.title is string && data.title.size() <= 200 &&
+        data.content is string && data.content.size() <= 800000 &&
+        data.template is string && data.template.size() <= 40 &&
+        data.wordCount is int && data.wordCount >= 0 && data.wordCount <= 500000 &&
+        data.starred is bool &&
+        data.description is string && data.description.size() <= 2000 &&
+        data.language is string && data.language.size() <= 40 &&
+        data.storyType is string && data.storyType.size() <= 40 &&
+        data.tags is string && data.tags.size() <= 500 &&
+        data.copyright is string && data.copyright.size() <= 200 &&
+        data.mature is bool &&
+        data.completed is bool &&
+        data.published is bool &&
+        data.authorName is string && data.authorName.size() <= 120 &&
+        isValidCoverUrl(data.coverUrl) &&
+        isValidParts(data.parts) &&
+        data.lastOpened is timestamp && data.lastOpened <= request.time &&
+        data.createdAt is timestamp && data.createdAt <= request.time &&
+        data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function allowedStoryKeys() {
+      return [
+        'userId', 'title', 'content', 'template', 'wordCount', 'starred',
+        'description', 'language', 'storyType', 'tags', 'copyright',
+        'mature', 'completed', 'published', 'authorName', 'coverUrl',
+        'parts', 'lastOpened', 'createdAt', 'updatedAt'
+      ];
+    }
+
+    match /stories/{storyId} {
+      // Published stories are publicly readable online; unpublished drafts belong strictly to their owner
+      allow get: if isValidId(storyId) && (existing().published == true || isOwner(existing()));
+      allow list: if existing().published == true || isOwner(existing());
+
+      // Only authenticated users can create stories under their own UID
+      allow create: if isSignedIn() &&
+        isValidId(storyId) &&
+        incoming().keys().hasAll(allowedStoryKeys()) &&
+        incoming().keys().hasOnly(allowedStoryKeys()) &&
+        incoming().userId == request.auth.uid &&
+        isValidStory(incoming());
+
+      // Action-based owner-only updates (never mutate userId or createdAt)
+      allow update: if isSignedIn() &&
+        isValidId(storyId) &&
+        isOwner(existing()) &&
+        isValidStory(incoming()) &&
+        incoming().userId == existing().userId &&
+        incoming().createdAt == existing().createdAt && (
+          // Action: Edit content / title / stats
+          incoming().diff(existing()).affectedKeys().hasOnly(['title', 'content', 'wordCount', 'updatedAt']) ||
+          // Action: Toggle star
+          incoming().diff(existing()).affectedKeys().hasOnly(['starred', 'updatedAt']) ||
+          // Action: Update lastOpened timestamp
+          incoming().diff(existing()).affectedKeys().hasOnly(['lastOpened']) ||
+          // Action: Rename document
+          incoming().diff(existing()).affectedKeys().hasOnly(['title', 'updatedAt']) ||
+          // Action: Save Story Info / publish / unpublish
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'title', 'description', 'language', 'storyType', 'tags', 'copyright',
+            'mature', 'completed', 'published', 'authorName', 'coverUrl', 'parts', 'updatedAt'
+          ])
+        );
+
+      // Only the owner may delete their story
+      allow delete: if isSignedIn() && isValidId(storyId) && isOwner(existing());
+    }
+  }
+}

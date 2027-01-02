@@ -18,11 +18,13 @@ sealed interface ReadUiState {
     data class Classic(val work: WorkItem) : ReadUiState
     data class UserStory(
         val work: WorkItem,
+        val ownerId: String,
         val htmlContent: String,
         val completed: Boolean,
         val storyType: String,
         val parts: List<StoryPart>
     ) : ReadUiState
+    data class Error(val message: String) : ReadUiState
     data object NotFound : ReadUiState
 }
 
@@ -35,34 +37,47 @@ class ReadViewModel(
     val uiState: StateFlow<ReadUiState> = _uiState.asStateFlow()
 
     init {
+        load()
+    }
+
+    fun load() {
         val classic = LiteratureCatalog.findClassic(workId)
         if (classic != null) {
             _uiState.value = ReadUiState.Classic(classic)
-        } else {
-            viewModelScope.launch {
-                val doc = repository.getDocument(workId)
-                _uiState.value = if (doc != null) {
-                    ReadUiState.UserStory(
-                        work = WorkItem(
-                            id = doc.id,
-                            title = doc.title.ifBlank { "Untitled story" },
-                            author = doc.authorName.ifBlank { "WaveWeaver author" },
-                            blurb = doc.description,
-                            genres = listOfNotNull(doc.storyType.takeIf { it.isNotBlank() }),
-                            paletteStart = Color(0xFF2F3A4A),
-                            paletteEnd = Color(0xFF0E1116),
-                            coverUrl = doc.coverUrl,
-                            isClassic = false
-                        ),
-                        htmlContent = doc.content,
-                        completed = doc.completed,
-                        storyType = doc.storyType,
-                        parts = repository.decodeParts(doc.partsJson)
-                    )
-                } else {
-                    ReadUiState.NotFound
+            return
+        }
+        _uiState.value = ReadUiState.Loading
+        viewModelScope.launch {
+            repository.getDocument(workId)
+                .onSuccess { doc ->
+                    _uiState.value = if (doc != null) {
+                        ReadUiState.UserStory(
+                            work = WorkItem(
+                                id = doc.id,
+                                title = doc.title.ifBlank { "Untitled story" },
+                                author = doc.authorName.ifBlank { "WaveWeaver author" },
+                                blurb = doc.description,
+                                genres = listOfNotNull(doc.storyType.takeIf { it.isNotBlank() }),
+                                paletteStart = Color(0xFF2F3A4A),
+                                paletteEnd = Color(0xFF0E1116),
+                                coverUrl = doc.coverUrl,
+                                isClassic = false
+                            ),
+                            ownerId = doc.userId,
+                            htmlContent = doc.content,
+                            completed = doc.completed,
+                            storyType = doc.storyType,
+                            parts = doc.parts
+                        )
+                    } else {
+                        ReadUiState.NotFound
+                    }
                 }
-            }
+                .onFailure { err ->
+                    _uiState.value = ReadUiState.Error(
+                        err.localizedMessage ?: "Could not load this story right now."
+                    )
+                }
         }
     }
 

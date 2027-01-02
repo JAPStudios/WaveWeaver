@@ -63,6 +63,7 @@ import com.example.ui.theme.TextSecondary
 @Composable
 fun ReadScreen(
     viewModel: ReadViewModel,
+    currentUserId: String?,
     onBack: () -> Unit,
     onWriteStory: () -> Unit,
     onEditStory: (String) -> Unit
@@ -112,6 +113,33 @@ fun ReadScreen(
             ReadUiState.Loading -> {
                 Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                     CircularProgressIndicator(color = DocsBlue)
+                }
+            }
+
+            is ReadUiState.Error -> {
+                Column(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(24.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.Center
+                ) {
+                    Text(
+                        text = s.message,
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = TextMuted
+                    )
+                    Spacer(Modifier.height(12.dp))
+                    Button(
+                        onClick = viewModel::load,
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = DocsBlue,
+                            contentColor = DocsOnPrimary
+                        ),
+                        modifier = Modifier.testTag("read_retry_button")
+                    ) {
+                        Text("Retry")
+                    }
                 }
             }
 
@@ -264,16 +292,18 @@ fun ReadScreen(
                                     if (s.storyType.isNotBlank()) TagBadge(text = s.storyType)
                                     if (s.completed) TagBadge(text = "Completed")
                                 }
-                                OutlinedButton(
-                                    onClick = { onEditStory(work.id) },
-                                    shape = RoundedCornerShape(50),
-                                    contentPadding = PaddingValues(horizontal = 14.dp, vertical = 6.dp),
-                                    colors = ButtonDefaults.outlinedButtonColors(contentColor = DocsBlue),
-                                    modifier = Modifier.testTag("read_edit_story_button")
-                                ) {
-                                    Icon(Icons.Rounded.Edit, contentDescription = null, modifier = Modifier.size(16.dp))
-                                    Spacer(Modifier.width(6.dp))
-                                    Text(stringResource(R.string.action_open_editor), style = MaterialTheme.typography.labelMedium)
+                                if (currentUserId != null && currentUserId == s.ownerId) {
+                                    OutlinedButton(
+                                        onClick = { onEditStory(work.id) },
+                                        shape = RoundedCornerShape(50),
+                                        contentPadding = PaddingValues(horizontal = 14.dp, vertical = 6.dp),
+                                        colors = ButtonDefaults.outlinedButtonColors(contentColor = DocsBlue),
+                                        modifier = Modifier.testTag("read_edit_story_button")
+                                    ) {
+                                        Icon(Icons.Rounded.Edit, contentDescription = null, modifier = Modifier.size(16.dp))
+                                        Spacer(Modifier.width(6.dp))
+                                        Text(stringResource(R.string.action_open_editor), style = MaterialTheme.typography.labelMedium)
+                                    }
                                 }
                             }
                         }

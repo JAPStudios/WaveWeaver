@@ -1,25 +1,28 @@
 package com.example.data
 
-import androidx.room.Entity
-import androidx.room.PrimaryKey
-import kotlinx.serialization.Serializable
+import androidx.annotation.Keep
+import com.google.firebase.Timestamp
+import com.google.firebase.firestore.DocumentId
+import com.google.firebase.firestore.IgnoreExtraProperties
+import com.google.firebase.firestore.ServerTimestamp
 
-@Serializable
+@Keep
+@IgnoreExtraProperties
 data class StoryPart(
     val title: String = "Untitled Story Part",
     val updatedAt: String = ""
 )
 
-@Entity(tableName = "documents")
-data class DocumentEntity(
-    @PrimaryKey val id: String,
+@Keep
+@IgnoreExtraProperties
+data class StoryDocument(
+    @DocumentId val id: String = "",
+    val userId: String = "",
     val title: String = "Untitled document",
     val content: String = "",
     val template: String = "blank",
     val wordCount: Int = 0,
     val starred: Boolean = false,
-    val lastOpened: Long = System.currentTimeMillis(),
-    val updatedAt: Long = System.currentTimeMillis(),
     val description: String = "",
     val language: String = "English",
     val storyType: String = "",
@@ -30,5 +33,8 @@ data class DocumentEntity(
     val published: Boolean = false,
     val authorName: String = "",
     val coverUrl: String = "",
-    val partsJson: String = "[]"
+    val parts: List<StoryPart> = emptyList(),
+    @ServerTimestamp val lastOpened: Timestamp? = null,
+    @ServerTimestamp val createdAt: Timestamp? = null,
+    @ServerTimestamp val updatedAt: Timestamp? = null
 )

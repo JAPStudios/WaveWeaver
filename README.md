@@ -1,19 +1,19 @@
 # WaveWeaver (Android)
 
-WaveWeaver is a native Android literary discovery, reading, and rich-text story writing studio built with **Kotlin**, **Jetpack Compose**, **Material 3**, **Navigation Compose**, and **Room**.
+WaveWeaver is a native Android literary discovery, reading, and rich-text story writing studio built with **Kotlin**, **Jetpack Compose**, **Material 3**, **Navigation Compose**, **Cloud Firestore**, and **Firebase Auth (Google Sign-In)**.
 
 ## Core Features
 
-- **Home Discovery**: Featured gothic hero billboard (*Dracula*) paired with 10 curated genre shelves containing 53 public-domain classics, plus a dynamic **Published on WaveWeaver** row displaying stories published from your library.
-- **Reader / Work Detail**: View curated classic details or read published user stories with full rich-HTML formatting and table of contents parts.
-- **Docs Library**: Search documents, filter by **All** / **Starred**, start from 6 literary templates (*Blank document*, *Short story*, *Poem*, *Essay*, *Chapter outline*, *Letter*), import `.txt`, `.md`, `.html`, `.docx`, `.odt`, and `.epub` files via Android's document picker, and rename/star/delete drafts.
-- **Story Info**: Configure cover art (device Photo Picker or image URL), title, description, language, story type, tags, copyright, Mature / Completed / Published toggles, and multi-part Table of Contents.
-- **Rich Text Document Editor**: Native formatting toolbar with undo/redo, heading styles, fonts, bold/italic/underline, text & highlight colors, alignment, bulleted/numbered lists, dividers, clear formatting, live word/character/paragraph counts, debounced Room auto-save, and `.txt` / `.html` export via Android share sheet.
+- **Home Discovery**: Featured gothic hero billboard (*Dracula*) paired with 10 curated genre shelves containing 53 public-domain classics, plus a live **Published on WaveWeaver** row streaming online stories published by authors.
+- **Reader / Work Detail**: View curated classic details or read published user stories online with rich-HTML formatting and table of contents parts. Authors see an edit shortcut on their own published works.
+- **Docs Library**: Sign in with Google to search your private cloud-synced documents, filter by **All** / **Starred**, start from 6 literary templates (*Blank document*, *Short story*, *Poem*, *Essay*, *Chapter outline*, *Letter*), import `.txt`, `.md`, `.html`, `.docx`, `.odt`, and `.epub` files, and rename/star/delete drafts.
+- **Story Info**: Configure cover art (`https://` public image link), title, description, language, story type, tags, copyright, Mature / Completed / Published toggles, and multi-part Table of Contents. Turning **Published** on publishes the story live to Cloud Firestore for anyone to read.
+- **Rich Text Document Editor**: Native formatting toolbar with undo/redo, heading styles, fonts, bold/italic/underline, text & highlight colors, alignment, bulleted/numbered lists, dividers, clear formatting, live word/character/paragraph counts, debounced Firestore auto-save with retry status, and `.txt` / `.html` export via Android share sheet.
 
 ## Architecture
 
 - **UI**: Jetpack Compose + Material 3 dark theme (`Playfair Display`, `Roboto`, `Merriweather` bundled locally), edge-to-edge layout, adaptive `NavigationBar` / `NavigationRail`.
-- **Persistence**: Room SQLite database (`waveweaver.db`) for documents/stories and DataStore Preferences for the local author profile.
+- **Cloud Backend & Auth**: Cloud Firestore (`stories/{storyId}`) secured by zero-trust `firestore.rules` (published stories readable by all; drafts and all writes restricted to the owning Google account) with Google Sign-In via Jetpack Credential Manager.
 - **DI**: Manual `AppContainer` in `WaveWeaverApplication`.
 - **Navigation**: Type-safe Navigation Compose routes (`@Serializable`).
 
@@ -25,5 +25,5 @@ WaveWeaver is a native Android literary discovery, reading, and rich-text story 
 
 ## Notes & Known Limitations
 
-- The original web project used a proprietary Base44 backend and authentication service. In this standalone Android rewrite, documents and published stories are stored locally on the device via Room, and the author profile is stored locally via DataStore.
+- Cover images for published stories require a public `https://` image URL so online readers can load them.
 - PDF text extraction and DRM-protected Kindle formats (`.mobi`, `.azw`, `.azw3`) require external conversion to `.txt`, `.md`, `.html`, `.docx`, or `.epub` before import.

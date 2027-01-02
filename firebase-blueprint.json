@@ -1,0 +1,124 @@
+{
+  "entities": {
+    "Story": {
+      "title": "Story",
+      "description": "A user-authored WaveWeaver document or story. Private drafts are visible only to their owner; published stories are readable online by everyone.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the story owner"
+        },
+        "title": {
+          "type": "string",
+          "description": "Story or document title"
+        },
+        "content": {
+          "type": "string",
+          "description": "Rich text HTML body of the story"
+        },
+        "template": {
+          "type": "string",
+          "description": "Template identifier used when creating the document"
+        },
+        "wordCount": {
+          "type": "integer",
+          "description": "Word count of the plain-text story content"
+        },
+        "starred": {
+          "type": "boolean",
+          "description": "Whether the owner starred the document in their library"
+        },
+        "description": {
+          "type": "string",
+          "description": "Short synopsis shown on the WaveWeaver reader page"
+        },
+        "language": {
+          "type": "string",
+          "description": "Primary language of the story"
+        },
+        "storyType": {
+          "type": "string",
+          "description": "Format category such as Novel, Novella, Short Story, Poetry"
+        },
+        "tags": {
+          "type": "string",
+          "description": "Comma-separated tags"
+        },
+        "copyright": {
+          "type": "string",
+          "description": "Copyright notice"
+        },
+        "mature": {
+          "type": "boolean",
+          "description": "Whether the story is flagged as mature"
+        },
+        "completed": {
+          "type": "boolean",
+          "description": "Whether the story is marked complete"
+        },
+        "published": {
+          "type": "boolean",
+          "description": "When true, the story is publicly readable online on the WaveWeaver home shelf"
+        },
+        "authorName": {
+          "type": "string",
+          "description": "Public display name of the author"
+        },
+        "coverUrl": {
+          "type": "string",
+          "description": "Optional public HTTPS URL for the story cover image"
+        },
+        "parts": {
+          "type": "array",
+          "description": "Bounded list of chapter/part headings (max 100)"
+        },
+        "lastOpened": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the owner's last edit or open (FieldValue.serverTimestamp())"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Immutable server creation timestamp (FieldValue.serverTimestamp())"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the last update (FieldValue.serverTimestamp())"
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "content",
+        "template",
+        "wordCount",
+        "starred",
+        "description",
+        "language",
+        "storyType",
+        "tags",
+        "copyright",
+        "mature",
+        "completed",
+        "published",
+        "authorName",
+        "coverUrl",
+        "parts",
+        "lastOpened",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/stories/{storyId}": {
+      "schema": {
+        "$ref": "#/entities/Story"
+      },
+      "description": "Top-level collection holding private user drafts (owner-only read/write) and online published WaveWeaver stories (public read, owner write)."
+    }
+  }
+}

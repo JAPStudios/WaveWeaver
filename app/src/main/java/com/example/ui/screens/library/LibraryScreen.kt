@@ -71,7 +71,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.R
 import com.example.data.DocTemplate
 import com.example.data.DocTemplates
-import com.example.data.DocumentEntity
+import com.example.data.StoryDocument
 import com.example.ui.components.ConfirmDeleteDialog
 import com.example.ui.components.WaveWeaverLogo
 import com.example.ui.theme.BorderMuted
@@ -102,8 +102,8 @@ fun LibraryScreen(
     val context = LocalContext.current
 
     var showImportDialog by remember { mutableStateOf(false) }
-    var renamingDoc by remember { mutableStateOf<DocumentEntity?>(null) }
-    var deletingDoc by remember { mutableStateOf<DocumentEntity?>(null) }
+    var renamingDoc by remember { mutableStateOf<StoryDocument?>(null) }
+    var deletingDoc by remember { mutableStateOf<StoryDocument?>(null) }
 
     val filePicker = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.OpenDocument()
@@ -267,7 +267,43 @@ fun LibraryScreen(
                     }
                 }
 
-                if (state.documents.isEmpty()) {
+                if (!state.errorMessage.isNullOrBlank()) {
+                    item(key = "library_error") {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 16.dp, vertical = 8.dp)
+                                .clip(RoundedCornerShape(10.dp))
+                                .background(DestructiveRed.copy(alpha = 0.14f))
+                                .border(1.dp, DestructiveRed.copy(alpha = 0.4f), RoundedCornerShape(10.dp))
+                                .padding(start = 12.dp, end = 4.dp, top = 6.dp, bottom = 6.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text(
+                                text = state.errorMessage ?: "",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = DestructiveRed,
+                                modifier = Modifier.weight(1f)
+                            )
+                            IconButton(onClick = viewModel::clearError) {
+                                Icon(Icons.Rounded.Close, contentDescription = "Dismiss error", tint = DestructiveRed)
+                            }
+                        }
+                    }
+                }
+
+                if (state.loading) {
+                    item(key = "loading_state") {
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(vertical = 48.dp),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            CircularProgressIndicator(color = DocsBlue)
+                        }
+                    }
+                } else if (state.documents.isEmpty()) {
                     item(key = "empty_state") {
                         LibraryEmptyState(
                             label = if (state.query.isNotBlank()) {
@@ -448,7 +484,7 @@ private fun FilterPill(
 
 @Composable
 private fun DocumentListRow(
-    doc: DocumentEntity,
+    doc: StoryDocument,
     onOpen: () -> Unit,
     onOpenStoryInfo: () -> Unit,
     onToggleStar: () -> Unit,
@@ -457,7 +493,9 @@ private fun DocumentListRow(
 ) {
     var menuExpanded by remember { mutableStateOf(false) }
     val dateFormatter = remember { SimpleDateFormat("MMM d, yyyy", Locale.getDefault()) }
-    val formattedDate = remember(doc.lastOpened) { dateFormatter.format(Date(doc.lastOpened)) }
+    val formattedDate = remember(doc.lastOpened) {
+        doc.lastOpened?.toDate()?.let { dateFormatter.format(it) } ?: "Just now"
+    }
 
     Row(
         modifier = Modifier

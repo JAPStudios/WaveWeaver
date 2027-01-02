@@ -54,23 +54,25 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.compose.AsyncImage
 import com.example.R
-import com.example.data.AuthorProfile
 import com.example.data.WorkItem
 import com.example.data.WorkShelf
 import com.example.ui.components.AccountDialog
 import com.example.ui.components.AuthorAvatar
 import com.example.ui.components.WaveWeaverLogo
 import com.example.ui.components.WorkCover
+import com.example.ui.theme.DestructiveRed
 import com.example.ui.theme.DocsBlue
 import com.example.ui.theme.DocsOnPrimary
 import com.example.ui.theme.HomeBackground
 import com.example.ui.theme.PlayfairDisplayFontFamily
 import com.example.ui.theme.TextMuted
 import com.example.ui.theme.TextPrimary
+import com.google.firebase.auth.FirebaseUser
 
 @Composable
 fun HomeScreen(
     viewModel: HomeViewModel,
+    currentUser: FirebaseUser?,
     onOpenWork: (String) -> Unit,
     onStartStory: () -> Unit,
     modifier: Modifier = Modifier
@@ -84,7 +86,7 @@ fun HomeScreen(
             .background(HomeBackground)
     ) {
         HomeTopHeader(
-            profile = state.authorProfile,
+            user = currentUser,
             onAccountClick = { showAccountDialog = true }
         )
 
@@ -101,6 +103,17 @@ fun HomeScreen(
                 )
             }
 
+            if (!state.publishedError.isNullOrBlank()) {
+                item(key = "published_error") {
+                    Text(
+                        text = state.publishedError ?: "",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = DestructiveRed,
+                        modifier = Modifier.padding(horizontal = 20.dp)
+                    )
+                }
+            }
+
             items(items = state.shelves, key = { it.id }) { shelf ->
                 WorkRowSection(
                     shelf = shelf,
@@ -112,17 +125,15 @@ fun HomeScreen(
 
     if (showAccountDialog) {
         AccountDialog(
-            profile = state.authorProfile,
-            onDismiss = { showAccountDialog = false },
-            onSignIn = viewModel::signIn,
-            onSignOut = viewModel::signOut
+            user = currentUser,
+            onDismiss = { showAccountDialog = false }
         )
     }
 }
 
 @Composable
 private fun HomeTopHeader(
-    profile: AuthorProfile,
+    user: FirebaseUser?,
     onAccountClick: () -> Unit
 ) {
     Surface(
@@ -150,12 +161,12 @@ private fun HomeTopHeader(
                     modifier = Modifier.weight(1f)
                 )
 
-                if (profile.signedIn) {
+                if (user != null) {
                     IconButton(
                         onClick = onAccountClick,
                         modifier = Modifier.testTag("account_button")
                     ) {
-                        AuthorAvatar(profile = profile)
+                        AuthorAvatar(user = user)
                     }
                 } else {
                     Button(

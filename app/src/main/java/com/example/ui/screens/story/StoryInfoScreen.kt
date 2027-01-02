@@ -1,8 +1,5 @@
 package com.example.ui.screens.story
 
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.PickVisualMediaRequest
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -30,7 +27,6 @@ import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.rounded.Edit
-import androidx.compose.material.icons.rounded.PhotoLibrary
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -64,7 +60,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -96,22 +91,12 @@ fun StoryInfoScreen(
     onDeleted: () -> Unit
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
-    val context = LocalContext.current
     val snackbarHostState = remember { SnackbarHostState() }
 
     var showCoverDialog by remember { mutableStateOf(false) }
     var showDeleteConfirm by remember { mutableStateOf(false) }
     var languageExpanded by remember { mutableStateOf(false) }
     var typeExpanded by remember { mutableStateOf(false) }
-
-    val photoPicker = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.PickVisualMedia()
-    ) { uri ->
-        if (uri != null) {
-            viewModel.importCoverFromGallery(context, uri)
-            showCoverDialog = false
-        }
-    }
 
     LaunchedEffect(state.savedMessage) {
         val msg = state.savedMessage
@@ -258,7 +243,7 @@ fun StoryInfoScreen(
                                     }
                                 } else {
                                     Text(
-                                        text = "Pick from photos or paste an image link.",
+                                        text = "Paste a public https:// image link.",
                                         style = MaterialTheme.typography.bodySmall,
                                         color = TextMuted
                                     )
@@ -476,10 +461,7 @@ fun StoryInfoScreen(
 
     if (showCoverDialog) {
         CoverPickerDialog(
-            initialUrl = if (state.coverUrl.startsWith("http")) state.coverUrl else "",
-            onPickPhoto = {
-                photoPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
-            },
+            initialUrl = if (state.coverUrl.startsWith("https://")) state.coverUrl else "",
             onApplyUrl = { url ->
                 viewModel.updateField { it.copy(coverUrl = url.trim()) }
                 showCoverDialog = false
@@ -585,39 +567,43 @@ private fun StoryToggleRow(
 @Composable
 private fun CoverPickerDialog(
     initialUrl: String,
-    onPickPhoto: () -> Unit,
     onApplyUrl: (String) -> Unit,
     onDismiss: () -> Unit
 ) {
     var urlDraft by remember(initialUrl) { mutableStateOf(initialUrl) }
+    val trimmed = urlDraft.trim()
+    val isValid = trimmed.startsWith("https://")
     AlertDialog(
         onDismissRequest = onDismiss,
         containerColor = DialogSurface,
         titleContentColor = TextPrimary,
-        title = { Text("Add a cover", style = MaterialTheme.typography.titleLarge) },
+        title = { Text("Add a cover link", style = MaterialTheme.typography.titleLarge) },
         text = {
-            Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
-                OutlinedButton(
-                    onClick = onPickPhoto,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(48.dp)
-                        .testTag("pick_cover_photo_button")
-                ) {
-                    Icon(Icons.Rounded.PhotoLibrary, contentDescription = null, tint = DocsBlue)
-                    Spacer(Modifier.width(8.dp))
-                    Text("Choose from device photos", color = DocsBlue)
-                }
-                HorizontalDivider(color = BorderMuted)
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Text(
+                    text = "Paste a public https:// image URL so online readers can see your cover.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = TextMuted
+                )
                 OutlinedTextField(
                     value = urlDraft,
                     onValueChange = { urlDraft = it },
-                    label = { Text("Or paste image URL") },
+                    label = { Text("Cover image URL") },
                     placeholder = { Text("https://example.com/cover.jpg", color = IconMuted) },
                     singleLine = true,
+                    isError = trimmed.isNotEmpty() && !isValid,
                     colors = storyFieldColors(),
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag("cover_url_input")
                 )
+                if (trimmed.isNotEmpty() && !isValid) {
+                    Text(
+                        text = "URL must start with https://",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = DestructiveRed
+                    )
+                }
             }
         },
         dismissButton = {
@@ -627,12 +613,13 @@ private fun CoverPickerDialog(
         },
         confirmButton = {
             Button(
-                onClick = { onApplyUrl(urlDraft) },
-                enabled = urlDraft.trim().isNotEmpty(),
+                onClick = { onApplyUrl(trimmed) },
+                enabled = isValid,
                 colors = ButtonDefaults.buttonColors(
                     containerColor = DocsBlue,
                     contentColor = DocsOnPrimary
-                )
+                ),
+                modifier = Modifier.testTag("apply_cover_url_button")
             ) {
                 Text("Use link")
             }

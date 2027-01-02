@@ -29,12 +29,20 @@ import androidx.compose.material3.windowsizeclass.ExperimentalMaterial3WindowSiz
 import androidx.compose.material3.windowsizeclass.WindowWidthSizeClass
 import androidx.compose.material3.windowsizeclass.calculateWindowSizeClass
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.credentials.CredentialManager
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavGraph.Companion.findStartDestination
@@ -43,6 +51,8 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
+import com.example.ui.auth.AuthGateScreen
+import com.example.ui.auth.attemptAutoSignIn
 import com.example.ui.navigation.EditorRoute
 import com.example.ui.navigation.HomeRoute
 import com.example.ui.navigation.LibraryRoute
@@ -65,6 +75,9 @@ import com.example.ui.theme.SurfaceElevated
 import com.example.ui.theme.TextMuted
 import com.example.ui.theme.TextPrimary
 import com.example.ui.theme.WaveWeaverTheme
+import com.google.firebase.Firebase
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.auth.auth
 
 private data class TopTab(
     val route: Any,
@@ -109,6 +122,30 @@ private fun WaveWeaverApp(
     container: AppContainer,
     useRail: Boolean
 ) {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val credentialManager = remember(context) { CredentialManager.create(context) }
+
+    var currentUser by remember { mutableStateOf(Firebase.auth.currentUser) }
+
+    DisposableEffect(Unit) {
+        val listener = FirebaseAuth.AuthStateListener { auth ->
+            currentUser = auth.currentUser
+        }
+        Firebase.auth.addAuthStateListener(listener)
+        onDispose { Firebase.auth.removeAuthStateListener(listener) }
+    }
+
+    LaunchedEffect(Unit) {
+        attemptAutoSignIn(
+            context = context,
+            credentialManager = credentialManager,
+            onAuthSuccess = { currentUser = Firebase.auth.currentUser },
+            onUnauthenticated = { /* Public Home & Read shelves remain accessible */ },
+            scope = scope
+        )
+    }
+
     val navController = rememberNavController()
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentDest = backStackEntry?.destination
@@ -215,36 +252,48 @@ private fun WaveWeaverApp(
             ) {
                 composable<HomeRoute> {
                     val vm: HomeViewModel = viewModel(
-                        factory = HomeViewModel.Factory(
-                            container.documentRepository,
-                            container.authorPreferences
-                        )
+                        factory = HomeViewModel.Factory(container.documentRepository)
                     )
                     HomeScreen(
                         viewModel = vm,
+                        currentUser = currentUser,
                         onOpenWork = { workId -> navController.navigate(ReadRoute(workId)) },
                         onStartStory = { navController.navigate(StoryInfoRoute(docId = null)) }
                     )
                 }
 
                 composable<LibraryRoute> {
-                    val vm: LibraryViewModel = viewModel(
-                        factory = LibraryViewModel.Factory(container.documentRepository)
-                    )
-                    LibraryScreen(
-                        viewModel = vm,
-                        onOpenEditor = { docId -> navController.navigate(EditorRoute(docId)) },
-                        onOpenStoryInfo = { docId -> navController.navigate(StoryInfoRoute(docId)) }
-                    )
+                    val user = currentUser
+                    if (user == null) {
+                        AuthGateScreen(
+                            title = "Sign in to your library",
+                            description = "Your drafts sync privately to your Google account and published stories appear online for every WaveWeaver reader.",
+                            onAuthSuccess = { currentUser = Firebase.auth.currentUser }
+                        )
+                    } else {
+                        key(user.uid) {
+                            val vm: LibraryViewModel = viewModel(
+                                key = "library_${user.uid}",
+                                factory = LibraryViewModel.Factory(user.uid, container.documentRepository)
+                            )
+                            LibraryScreen(
+                                viewModel = vm,
+                                onOpenEditor = { docId -> navController.navigate(EditorRoute(docId)) },
+                                onOpenStoryInfo = { docId -> navController.navigate(StoryInfoRoute(docId)) }
+                            )
+                        }
+                    }
                 }
 
                 composable<ReadRoute> { entry ->
                     val route = entry.toRoute<ReadRoute>()
                     val vm: ReadViewModel = viewModel(
+                        key = "read_${route.workId}",
                         factory = ReadViewModel.Factory(route.workId, container.documentRepository)
                     )
                     ReadScreen(
                         viewModel = vm,
+                        currentUserId = currentUser?.uid,
                         onBack = { navController.popBackStack() },
                         onWriteStory = { navController.navigate(StoryInfoRoute(docId = null)) },
                         onEditStory = { docId -> navController.navigate(EditorRoute(docId)) }
@@ -253,45 +302,68 @@ private fun WaveWeaverApp(
 
                 composable<StoryInfoRoute> { entry ->
                     val route = entry.toRoute<StoryInfoRoute>()
-                    val vm: StoryInfoViewModel = viewModel(
-                        factory = StoryInfoViewModel.Factory(
-                            route.docId,
-                            container.documentRepository,
-                            container.authorPreferences
+                    val user = currentUser
+                    if (user == null) {
+                        AuthGateScreen(
+                            title = "Sign in to publish",
+                            description = "Sign in with Google to save story details, manage chapters, and publish your story live on WaveWeaver.",
+                            onAuthSuccess = { currentUser = Firebase.auth.currentUser }
                         )
-                    )
-                    StoryInfoScreen(
-                        viewModel = vm,
-                        onBack = { navController.popBackStack() },
-                        onOpenEditor = { docId -> navController.navigate(EditorRoute(docId)) },
-                        onDeleted = {
-                            navController.navigate(LibraryRoute) {
-                                popUpTo(LibraryRoute) { inclusive = true }
-                            }
+                    } else {
+                        key(user.uid) {
+                            val vm: StoryInfoViewModel = viewModel(
+                                key = "story_${user.uid}_${route.docId ?: "new"}",
+                                factory = StoryInfoViewModel.Factory(
+                                    route.docId,
+                                    container.documentRepository
+                                )
+                            )
+                            StoryInfoScreen(
+                                viewModel = vm,
+                                onBack = { navController.popBackStack() },
+                                onOpenEditor = { docId -> navController.navigate(EditorRoute(docId)) },
+                                onDeleted = {
+                                    navController.navigate(LibraryRoute) {
+                                        popUpTo(LibraryRoute) { inclusive = true }
+                                    }
+                                }
+                            )
                         }
-                    )
+                    }
                 }
 
                 composable<EditorRoute> { entry ->
                     val route = entry.toRoute<EditorRoute>()
-                    val vm: EditorViewModel = viewModel(
-                        factory = EditorViewModel.Factory(route.docId, container.documentRepository)
-                    )
-                    EditorScreen(
-                        viewModel = vm,
-                        onBack = { navController.popBackStack() },
-                        onOpenEditor = { newId ->
-                            navController.navigate(EditorRoute(newId)) {
-                                popUpTo(EditorRoute(route.docId)) { inclusive = true }
-                            }
-                        },
-                        onOpenStoryInfo = { docId -> navController.navigate(StoryInfoRoute(docId)) },
-                        onDeleted = {
-                            navController.navigate(LibraryRoute) {
-                                popUpTo(LibraryRoute) { inclusive = true }
-                            }
+                    val user = currentUser
+                    if (user == null) {
+                        AuthGateScreen(
+                            title = "Sign in to edit",
+                            description = "Sign in with Google to open and edit your cloud-synced WaveWeaver documents.",
+                            onAuthSuccess = { currentUser = Firebase.auth.currentUser }
+                        )
+                    } else {
+                        key(user.uid) {
+                            val vm: EditorViewModel = viewModel(
+                                key = "editor_${user.uid}_${route.docId}",
+                                factory = EditorViewModel.Factory(route.docId, container.documentRepository)
+                            )
+                            EditorScreen(
+                                viewModel = vm,
+                                onBack = { navController.popBackStack() },
+                                onOpenEditor = { newId ->
+                                    navController.navigate(EditorRoute(newId)) {
+                                        popUpTo(EditorRoute(route.docId)) { inclusive = true }
+                                    }
+                                },
+                                onOpenStoryInfo = { docId -> navController.navigate(StoryInfoRoute(docId)) },
+                                onDeleted = {
+                                    navController.navigate(LibraryRoute) {
+                                        popUpTo(LibraryRoute) { inclusive = true }
+                                    }
+                                }
+                            )
                         }
-                    )
+                    }
                 }
             }
         }

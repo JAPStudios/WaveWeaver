@@ -51,13 +51,13 @@
     <string name="editor_status_saved">Saved</string>
     <string name="editor_status_saving">Saving…</string>
     <string name="editor_about_title">WaveWeaver Docs</string>
-    <string name="editor_about_desc">A quiet place to draft stories, poems and essays. Everything you write saves directly to your library on this device as you go.</string>
+    <string name="editor_about_desc">A quiet place to draft stories, poems and essays. Everything you write syncs securely to your WaveWeaver cloud library as you go.</string>
     <string name="editor_share_title">Document access</string>
-    <string name="editor_share_desc">Publish this story from Story Info to show it on the WaveWeaver home page. Private drafts remain stored on this device.</string>
+    <string name="editor_share_desc">Publish this story from Story Info to make it live online on the WaveWeaver home page for anyone to read. Unpublished drafts remain private to your Google account.</string>
     <string name="import_dialog_title">Import a document</string>
     <string name="import_dialog_desc">Add an exported document to the WaveWeaver library. Supported files: TXT, Markdown, HTML, EPUB, DOCX, and ODT.</string>
     <string name="import_drm_note">Non-DRM Kindle MOBI/AZW/AZW3 files must be unpacked or converted to HTML or EPUB before import. PDF files can be exported as TXT or DOCX first.</string>
-    <string name="account_local_note">Author profile is stored locally on this device so you can write, organize, and publish stories offline.</string>
+    <string name="account_local_note">Sign in with Google to keep your drafts private in the cloud and publish stories live to the WaveWeaver home page.</string>
     <string name="cd_back">Navigate back</string>
     <string name="cd_account">Account</string>
     <string name="cd_more_actions">More actions</string>

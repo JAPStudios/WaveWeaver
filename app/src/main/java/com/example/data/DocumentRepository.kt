@@ -1,53 +1,157 @@
 package com.example.data
 
+import com.google.firebase.Firebase
+import com.google.firebase.auth.auth
+import com.google.firebase.firestore.DocumentSnapshot
+import com.google.firebase.firestore.FieldValue
+import com.google.firebase.firestore.FirebaseFirestore
+import com.google.firebase.firestore.FirebaseFirestoreException
+import com.google.firebase.firestore.snapshots
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.Flow
-import kotlinx.serialization.encodeToString
-import kotlinx.serialization.json.Json
+import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.emitAll
+import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.tasks.await
 import java.util.UUID
 
-class DocumentRepository(private val dao: DocumentDao) {
+class DocumentRepository(private val db: FirebaseFirestore) {
 
-    private val json = Json { ignoreUnknownKeys = true }
+    private val stories = db.collection(COLLECTION_STORIES)
+    private val auth = Firebase.auth
 
-    val allDocuments: Flow<List<DocumentEntity>> = dao.observeAll()
-    val publishedDocuments: Flow<List<DocumentEntity>> = dao.observePublished()
+    private fun requireUserId(): String {
+        return auth.currentUser?.uid
+            ?: throw IllegalStateException("Please sign in with Google to access your WaveWeaver library.")
+    }
 
-    fun observeDocument(id: String): Flow<DocumentEntity?> = dao.observeById(id)
+    fun observePublished(): Flow<List<StoryDocument>> {
+        val path = COLLECTION_STORIES
+        return stories
+            .whereEqualTo("published", true)
+            .limit(40)
+            .snapshots()
+            .map { snapshot ->
+                snapshot.toObjects(StoryDocument::class.java, DocumentSnapshot.ServerTimestampBehavior.ESTIMATE)
+                    .sortedByDescending { it.updatedAt?.toDate()?.time ?: 0L }
+            }
+            .catch { error ->
+                val firestoreError = generateSequence(error) { it.cause }
+                    .filterIsInstance<FirebaseFirestoreException>()
+                    .firstOrNull()
+                if (firestoreError == null && error is CancellationException) throw error
+                val toLog = firestoreError ?: (error as? Exception)
+                if (toLog != null) handleFirestoreError(toLog, OperationType.LIST, path)
+                throw error
+            }
+    }
 
-    suspend fun getDocument(id: String): DocumentEntity? = dao.getById(id)
+    fun observeMyDocuments(userId: String): Flow<List<StoryDocument>> = flow {
+        if (userId.isBlank()) {
+            emit(emptyList())
+            return@flow
+        }
+        val path = COLLECTION_STORIES
+        emitAll(
+            stories
+                .whereEqualTo("userId", userId)
+                .snapshots()
+                .map { snapshot ->
+                    snapshot.toObjects(StoryDocument::class.java, DocumentSnapshot.ServerTimestampBehavior.ESTIMATE)
+                        .sortedByDescending { it.lastOpened?.toDate()?.time ?: 0L }
+                }
+                .catch { error ->
+                    val firestoreError = generateSequence(error) { it.cause }
+                        .filterIsInstance<FirebaseFirestoreException>()
+                        .firstOrNull()
+                    if (firestoreError == null && error is CancellationException) throw error
+                    val toLog = firestoreError ?: (error as? Exception)
+                    if (toLog != null && auth.currentUser?.uid == userId) {
+                        handleFirestoreError(toLog, OperationType.LIST, path)
+                    }
+                    throw error
+                }
+        )
+    }
+
+    suspend fun getDocument(id: String): Result<StoryDocument?> {
+        val path = "$COLLECTION_STORIES/$id"
+        return try {
+            require(id.isNotBlank() && isValidDocId(id)) { "Invalid story ID." }
+            val snap = stories.document(id).get().await()
+            val doc = snap.toObject(StoryDocument::class.java, DocumentSnapshot.ServerTimestampBehavior.ESTIMATE)
+            Result.success(doc)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            handleFirestoreError(e, OperationType.GET, path)
+            Result.failure(e)
+        }
+    }
 
     suspend fun createDocument(
         title: String,
         content: String,
         template: String
-    ): DocumentEntity {
-        val now = System.currentTimeMillis()
-        val entity = DocumentEntity(
-            id = UUID.randomUUID().toString(),
-            title = title,
-            content = content,
-            template = template,
-            wordCount = TextUtils.countWordsFromHtml(content),
-            starred = false,
-            lastOpened = now,
-            updatedAt = now
-        )
-        dao.insert(entity)
-        return entity
+    ): Result<StoryDocument> {
+        val docId = UUID.randomUUID().toString()
+        val path = "$COLLECTION_STORIES/$docId"
+        return try {
+            val uid = requireUserId()
+            val safeTitle = title.take(MAX_TITLE_LEN)
+            val safeContent = content.take(MAX_CONTENT_LEN)
+            val safeTemplate = template.take(40)
+            val words = TextUtils.countWordsFromHtml(safeContent).coerceIn(0, MAX_WORD_COUNT)
+            val payload = hashMapOf<String, Any>(
+                "userId" to uid,
+                "title" to safeTitle,
+                "content" to safeContent,
+                "template" to safeTemplate,
+                "wordCount" to words,
+                "starred" to false,
+                "description" to "",
+                "language" to "English",
+                "storyType" to "",
+                "tags" to "",
+                "copyright" to "All Rights Reserved",
+                "mature" to false,
+                "completed" to false,
+                "published" to false,
+                "authorName" to (auth.currentUser?.displayName ?: "").take(MAX_AUTHOR_LEN),
+                "coverUrl" to "",
+                "parts" to emptyList<Map<String, String>>(),
+                "lastOpened" to FieldValue.serverTimestamp(),
+                "createdAt" to FieldValue.serverTimestamp(),
+                "updatedAt" to FieldValue.serverTimestamp()
+            )
+            stories.document(docId).set(payload).await()
+            Result.success(
+                StoryDocument(
+                    id = docId,
+                    userId = uid,
+                    title = safeTitle,
+                    content = safeContent,
+                    template = safeTemplate,
+                    wordCount = words,
+                    authorName = (auth.currentUser?.displayName ?: "").take(MAX_AUTHOR_LEN)
+                )
+            )
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            handleFirestoreError(e, OperationType.CREATE, path)
+            Result.failure(e)
+        }
     }
 
-    suspend fun duplicateDocument(source: DocumentEntity): DocumentEntity {
-        val now = System.currentTimeMillis()
-        val copy = source.copy(
-            id = UUID.randomUUID().toString(),
-            title = "${source.title.ifBlank { "Untitled document" }} (copy)",
-            starred = false,
-            published = false,
-            lastOpened = now,
-            updatedAt = now
+    suspend fun duplicateDocument(source: StoryDocument): Result<StoryDocument> {
+        val baseTitle = source.title.ifBlank { "Untitled document" }
+        return createDocument(
+            title = "$baseTitle (copy)".take(MAX_TITLE_LEN),
+            content = source.content,
+            template = source.template
         )
-        dao.insert(copy)
-        return copy
     }
 
     suspend fun saveStoryInfo(
@@ -64,77 +168,187 @@ class DocumentRepository(private val dao: DocumentDao) {
         coverUrl: String,
         authorName: String,
         parts: List<StoryPart>
-    ): DocumentEntity {
-        val now = System.currentTimeMillis()
-        val existing = existingId?.let { dao.getById(it) }
-        val encodedParts = encodeParts(parts)
-        val entity = if (existing != null) {
-            existing.copy(
-                title = title,
-                description = description,
-                language = language,
-                storyType = storyType,
-                tags = tags,
-                copyright = copyright,
-                mature = mature,
-                completed = completed,
-                published = published,
-                coverUrl = coverUrl,
-                authorName = if (published) authorName.ifBlank { "WaveWeaver author" } else existing.authorName,
-                partsJson = encodedParts,
-                updatedAt = now
-            )
-        } else {
-            DocumentEntity(
-                id = UUID.randomUUID().toString(),
-                title = title,
-                description = description,
-                language = language,
-                storyType = storyType,
-                tags = tags,
-                copyright = copyright,
-                mature = mature,
-                completed = completed,
-                published = published,
-                coverUrl = coverUrl,
-                authorName = if (published) authorName.ifBlank { "WaveWeaver author" } else "",
-                partsJson = encodedParts,
-                template = "story",
-                lastOpened = now,
-                updatedAt = now
-            )
+    ): Result<String> {
+        val docId = existingId?.takeIf { it.isNotBlank() } ?: UUID.randomUUID().toString()
+        val path = "$COLLECTION_STORIES/$docId"
+        return try {
+            val uid = requireUserId()
+            val trimmedCover = coverUrl.trim()
+            if (trimmedCover.isNotEmpty() && !trimmedCover.startsWith("https://")) {
+                throw IllegalArgumentException("Cover image must be a public https:// link so readers online can view it.")
+            }
+            val safeTitle = title.trim().take(MAX_TITLE_LEN)
+            val safeDesc = description.trim().take(MAX_DESC_LEN)
+            val safeLang = language.trim().ifBlank { "English" }.take(40)
+            val safeType = storyType.trim().take(40)
+            val safeTags = tags.trim().take(500)
+            val safeCopy = copyright.trim().ifBlank { "All Rights Reserved" }.take(200)
+            val safeAuthor = authorName.trim().ifBlank { "WaveWeaver author" }.take(MAX_AUTHOR_LEN)
+            val safeParts = parts.take(100).map { part ->
+                mapOf(
+                    "title" to part.title.trim().take(200),
+                    "updatedAt" to part.updatedAt.take(40)
+                )
+            }
+
+            if (existingId.isNullOrBlank()) {
+                val createPayload = hashMapOf<String, Any>(
+                    "userId" to uid,
+                    "title" to safeTitle,
+                    "content" to "",
+                    "template" to "story",
+                    "wordCount" to 0,
+                    "starred" to false,
+                    "description" to safeDesc,
+                    "language" to safeLang,
+                    "storyType" to safeType,
+                    "tags" to safeTags,
+                    "copyright" to safeCopy,
+                    "mature" to mature,
+                    "completed" to completed,
+                    "published" to published,
+                    "authorName" to safeAuthor,
+                    "coverUrl" to trimmedCover.take(1000),
+                    "parts" to safeParts,
+                    "lastOpened" to FieldValue.serverTimestamp(),
+                    "createdAt" to FieldValue.serverTimestamp(),
+                    "updatedAt" to FieldValue.serverTimestamp()
+                )
+                stories.document(docId).set(createPayload).await()
+            } else {
+                val updatePayload = hashMapOf<String, Any>(
+                    "title" to safeTitle,
+                    "description" to safeDesc,
+                    "language" to safeLang,
+                    "storyType" to safeType,
+                    "tags" to safeTags,
+                    "copyright" to safeCopy,
+                    "mature" to mature,
+                    "completed" to completed,
+                    "published" to published,
+                    "authorName" to safeAuthor,
+                    "coverUrl" to trimmedCover.take(1000),
+                    "parts" to safeParts,
+                    "updatedAt" to FieldValue.serverTimestamp()
+                )
+                stories.document(docId).update(updatePayload).await()
+            }
+            Result.success(docId)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            val op = if (existingId.isNullOrBlank()) OperationType.CREATE else OperationType.UPDATE
+            handleFirestoreError(e, op, path)
+            Result.failure(e)
         }
-        dao.insert(entity)
-        return entity
     }
 
-    suspend fun rename(id: String, title: String) {
-        dao.rename(id, title, System.currentTimeMillis())
+    suspend fun saveContent(id: String, title: String, content: String, wordCount: Int): Result<Unit> {
+        val path = "$COLLECTION_STORIES/$id"
+        return try {
+            requireUserId()
+            require(isValidDocId(id)) { "Invalid story ID." }
+            stories.document(id).update(
+                mapOf(
+                    "title" to title.ifBlank { "Untitled document" }.take(MAX_TITLE_LEN),
+                    "content" to content.take(MAX_CONTENT_LEN),
+                    "wordCount" to wordCount.coerceIn(0, MAX_WORD_COUNT),
+                    "updatedAt" to FieldValue.serverTimestamp()
+                )
+            ).await()
+            Result.success(Unit)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            handleFirestoreError(e, OperationType.UPDATE, path)
+            Result.failure(e)
+        }
     }
 
-    suspend fun setStarred(id: String, starred: Boolean) {
-        dao.setStarred(id, starred, System.currentTimeMillis())
+    suspend fun rename(id: String, title: String): Result<Unit> {
+        val path = "$COLLECTION_STORIES/$id"
+        return try {
+            requireUserId()
+            require(isValidDocId(id)) { "Invalid story ID." }
+            stories.document(id).update(
+                mapOf(
+                    "title" to title.trim().ifBlank { "Untitled document" }.take(MAX_TITLE_LEN),
+                    "updatedAt" to FieldValue.serverTimestamp()
+                )
+            ).await()
+            Result.success(Unit)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            handleFirestoreError(e, OperationType.UPDATE, path)
+            Result.failure(e)
+        }
     }
 
-    suspend fun saveContent(id: String, content: String, wordCount: Int) {
-        dao.saveContent(id, content, wordCount, System.currentTimeMillis())
+    suspend fun setStarred(id: String, starred: Boolean): Result<Unit> {
+        val path = "$COLLECTION_STORIES/$id"
+        return try {
+            requireUserId()
+            require(isValidDocId(id)) { "Invalid story ID." }
+            stories.document(id).update(
+                mapOf(
+                    "starred" to starred,
+                    "updatedAt" to FieldValue.serverTimestamp()
+                )
+            ).await()
+            Result.success(Unit)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            handleFirestoreError(e, OperationType.UPDATE, path)
+            Result.failure(e)
+        }
     }
 
-    suspend fun touchLastOpened(id: String) {
-        dao.touchLastOpened(id, System.currentTimeMillis())
+    suspend fun touchLastOpened(id: String): Result<Unit> {
+        val path = "$COLLECTION_STORIES/$id"
+        return try {
+            requireUserId()
+            require(isValidDocId(id)) { "Invalid story ID." }
+            stories.document(id).update(
+                mapOf("lastOpened" to FieldValue.serverTimestamp())
+            ).await()
+            Result.success(Unit)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            handleFirestoreError(e, OperationType.UPDATE, path)
+            Result.failure(e)
+        }
     }
 
-    suspend fun delete(id: String) {
-        dao.deleteById(id)
+    suspend fun delete(id: String): Result<Unit> {
+        val path = "$COLLECTION_STORIES/$id"
+        return try {
+            requireUserId()
+            require(isValidDocId(id)) { "Invalid story ID." }
+            stories.document(id).delete().await()
+            Result.success(Unit)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            handleFirestoreError(e, OperationType.DELETE, path)
+            Result.failure(e)
+        }
     }
 
-    fun decodeParts(partsJson: String): List<StoryPart> {
-        return runCatching { json.decodeFromString<List<StoryPart>>(partsJson) }
-            .getOrDefault(emptyList())
+    private fun isValidDocId(id: String): Boolean {
+        return id.length in 1..128 && id.matches(DOC_ID_REGEX)
     }
 
-    fun encodeParts(parts: List<StoryPart>): String {
-        return runCatching { json.encodeToString(parts) }.getOrDefault("[]")
+    companion object {
+        const val COLLECTION_STORIES = "stories"
+        private const val MAX_TITLE_LEN = 200
+        private const val MAX_CONTENT_LEN = 800_000
+        private const val MAX_DESC_LEN = 2_000
+        private const val MAX_AUTHOR_LEN = 120
+        private const val MAX_WORD_COUNT = 500_000
+        private val DOC_ID_REGEX = Regex("^[a-zA-Z0-9_\\-]+$")
     }
 }
 
