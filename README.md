@@ -234,6 +234,10 @@ There is no `index.html`: the HTML document is rendered on the server from `src/
 - **AI**: TanStack AI is installed and runs on the Base44 AI gateway, with no API key and usage billed to the app's AI credits. `gatewayModel(context.getBase44())` in `src/lib/ai.server.js` builds the adapter; `AGENTS.md` has a streaming chat example (a server function plus `useChat`).
 - **Caching**: the platform caches only what a route opts into via `headers()` (`Cache-Control: public, s-maxage=…`). Everything else is served fresh.
 
+# See AGENTS.md
+
+Follow the instructions in `AGENTS.md`.
+
 # AGENTS.md
 
 ## Project Context
